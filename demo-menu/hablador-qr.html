@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Hablador QR Imprimible — Menú Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    :root {
+      --accent: #D94E28;
+      --accent-dark: #9A2F12;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --paper: #FFFDF9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #ECEAE5;
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Panel lateral de configuración (oculto al imprimir) */
+    .sidebar {
+      background: #1C1917;
+      color: #FAF7F2;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    .sidebar h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .sidebar p.sub {
+      margin: 2px 0 6px;
+      font-size: 12.5px;
+      color: #C7BFB6;
+      line-height: 1.4;
+    }
+    .ctrl label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #D6CFC7;
+      margin-bottom: 5px;
+    }
+    .ctrl input, .ctrl select {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid #3A3430;
+      background: #2A2522;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .ctrl input:focus, .ctrl select:focus {
+      border-color: #F97316;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 8px;
+    }
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .swatch.active {
+      border-color: #FFFFFF;
+      transform: scale(1.1);
+    }
+
+    .print-btn {
+      margin-top: 6px;
+      background: #25D366;
+      color: #0B2E17;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #20BD5A; }
+
+    .tip {
+      font-size: 11.5px;
+      color: #A8A29E;
+      line-height: 1.45;
+      background: rgba(255,255,255,0.05);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    /* Zona de vista previa / hoja */
+    .stage {
+      padding: 28px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .sheet-page {
+      background: #FFFFFF;
+      width: 210mm;
+      min-height: 279mm;
+      padding: 14mm;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Diseños imprimibles */
+    .layout-hablador {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .layout-stickers-2 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12mm;
+      justify-items: center;
+    }
+
+    .layout-stickers-4 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10mm;
+      justify-items: center;
+    }
+
+    /* Tarjeta Hablador Grande (A5 aprox) */
+    .card-hablador {
+      width: 140mm;
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 8px 0 var(--accent);
+    }
+    .card-top {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 22px 24px 18px;
+    }
+    .card-kicker {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      margin: 0;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 32px;
+      line-height: 1.1;
+    }
+    .card-sub {
+      margin: 8px 0 0;
+      font-size: 14px;
+      opacity: 0.94;
+    }
+
+    .card-body {
+      padding: 26px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .qr-frame {
+      padding: 14px;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-frame svg, .qr-frame img {
+      width: 210px;
+      height: 210px;
+      display: block;
+    }
+
+    .steps {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+    .step-box {
+      background: #F5F0E8;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .step-num {
+      display: inline-flex;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFF;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      margin-bottom: 5px;
+    }
+
+    .card-foot {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1.5px dashed #D6CFC7;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .card-foot strong { color: var(--ink); }
+
+    /* Versión compacta para 2 o 4 stickers por hoja */
+    .card-sticker {
+      width: 100%;
+      max-width: 115mm;
+      background: var(--paper);
+      border: 2px dashed var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .card-sticker .card-top { padding: 14px 14px 12px; }
+    .card-sticker .card-title { font-size: 21px; }
+    .card-sticker .card-sub { font-size: 11.5px; }
+    .card-sticker .card-body { padding: 14px; }
+    .card-sticker .qr-frame { padding: 9px; border-width: 2px; border-radius: 12px; }
+    .card-sticker .qr-frame svg,
+    .card-sticker .qr-frame img { width: 140px; height: 140px; }
+    .card-sticker .sticker-cta {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+    .card-sticker .sticker-wa {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .layout-stickers-4 .card-sticker .card-title { font-size: 17px; }
+    .layout-stickers-4 .card-sticker .qr-frame svg,
+    .layout-stickers-4 .card-sticker .qr-frame img { width: 118px; height: 118px; }
+
+    @media (max-width: 960px) {
+      .app { grid-template-columns: 1fr; }
+      .stage { padding: 14px; }
+      .sheet-page { width: 100%; min-height: auto; padding: 14px; }
+      .card-hablador { width: 100%; }
+    }
+
+    @media print {
+      @page { margin: 8mm; size: letter portrait; }
+      body { background: #FFFFFF; }
+      .sidebar { display: none !important; }
+      .app { display: block; }
+      .stage { padding: 0; }
+      .sheet-page {
+        box-shadow: none;
+        width: 100%;
+        min-height: auto;
+        padding: 0;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div>
+        <h1>🖨️ Hablador &amp; Sticker QR</h1>
+        <p class="sub">Pega el enlace de tu menú digital, personaliza los datos y guarda en PDF o imprime al instante.</p>
+      </div>
+
+      <div class="ctrl">
+        <label for="menuUrl">URL del Menú Digital</label>
+        <input type="url" id="menuUrl" placeholder="https://tu-menu.netlify.app" />
+      </div>
+
+      <div class="ctrl">
+        <label for="bizName">Nombre del negocio</label>
+        <input type="text" id="bizName" value="Brasa & Café" />
+      </div>
+
+      <div class="ctrl">
+        <label for="bizSub">Frase corta (llamado a la acción)</label>
+        <input type="text" id="bizSub" value="Escanea el QR, mira el menú y pide directo por WhatsApp" />
+      </div>
+
+      <div class="ctrl">
+        <label for="bizWa">WhatsApp visible (opcional)</label>
+        <input type="text" id="bizWa" value="WhatsApp: 300 123 4567" />
+      </div>
+
+      <div class="ctrl">
+        <label for="layoutMode">Formato de impresión</label>
+        <select id="layoutMode">
+          <option value="hablador">Hablador de mesa (1 grande por hoja)</option>
+          <option value="stickers-2">Stickers de mostrador (2 medianos por hoja)</option>
+          <option value="stickers-4">Mini-stickers QR (4 por hoja)</option>
+        </select>
+      </div>
+
+      <div class="ctrl">
+        <label>Color de marca</label>
+        <div class="swatches" id="swatches">
+          <button type="button" class="swatch active" data-accent="#D94E28" data-dark="#9A2F12" style="background:#D94E28" title="Terracota Brasa"></button>
+          <button type="button" class="swatch" data-accent="#1C1917" data-dark="#000000" style="background:#1C1917" title="Carbón Minimalista"></button>
+          <button type="button" class="swatch" data-accent="#15803D" data-dark="#166534" style="background:#15803D" title="Verde Fresco"></button>
+          <button type="button" class="swatch" data-accent="#9F1239" data-dark="#881337" style="background:#9F1239" title="Vino Tinto"></button>
+          <button type="button" class="swatch" data-accent="#1D4ED8" data-dark="#1E40AF" style="background:#1D4ED8" title="Azul Moderno"></button>
+        </div>
+      </div>
+
+      <button type="button" class="print-btn" id="printBtn">🖨️ Imprimir o Guardar como PDF</button>
+
+      <div class="tip">
+        <strong>Tip para impresión perfecta:</strong> en la ventana de impresión activa la opción <em>"Gráficos en segundo plano"</em> para que se mantengan los colores del encabezado.
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="sheet-page">
+        <div id="printCanvas" class="layout-hablador"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Detectar URL automática si está desplegado junto a index.html
+    const defaultUrl = (() => {
+      if (window.location.protocol.startsWith("http")) {
+        return window.location.href.replace(/hablador-qr\.html.*$/i, "");
+      }
+      return "https://tu-menu-demo.netlify.app";
+    })();
+
+    const els = {
+      url: document.getElementById("menuUrl"),
+      name: document.getElementById("bizName"),
+      sub: document.getElementById("bizSub"),
+      wa: document.getElementById("bizWa"),
+      layout: document.getElementById("layoutMode"),
+      canvas: document.getElementById("printCanvas")
+    };
+    els.url.value = defaultUrl;
+
+    function buildQrMarkup(text) {
+      const safeText = (text || "https://tu-menu-demo.netlify.app").trim();
+      // Intento 1: SVG vectorial nítido con qrcode-generator
+      if (typeof window.qrcode === "function") {
+        try {
+          const qr = window.qrcode(0, "M");
+          qr.addData(safeText);
+          qr.make();
+          return qr.createSvgTag({ scalable: true, margin: 1 });
+        } catch {}
+      }
+      // Fallback automático si el CDN no cargó
+      const api = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=4&data=${encodeURIComponent(safeText)}`;
+      return `<img src="${api}" alt="Código QR del Menú Digital" />`;
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function renderHablador(qrHtml, name, sub, wa, url) {
+      const shortUrl = url.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+      return `
+        <div class="card-hablador">
+          <div class="card-top">
+            <span class="card-kicker">Menú Digital Interactivo</span>
+            <h2 class="card-title">${esc(name)}</h2>
+            <p class="card-sub">${esc(sub)}</p>
+          </div>
+          <div class="card-body">
+            <div class="qr-frame">${qrHtml}</div>
+            <div class="steps">
+              <div class="step-box"><div class="step-num">1</div><br/>Apunta tu cámara al QR</div>
+              <div class="step-box"><div class="step-num">2</div><br/>Arma tu pedido fácil</div>
+              <div class="step-box"><div class="step-num">3</div><br/>Envíalo por WhatsApp</div>
+            </div>
+            <div class="card-foot">
+              <span><strong>${esc(wa || "Sin filas ni demoras")}</strong></span>
+              <span>${esc(shortUrl)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSticker(qrHtml, name, sub, wa) {
+      return `
+        <div class="card-sticker">
+          <div class="card-top">
+            <span class="card-kicker">Menú QR</span>
+            <h2 class="card-title">${esc(name)}</h2>
+            <p class="card-sub">${esc(sub)}</p>
+          </div>
+          <div class="card-body">
+            <div class="qr-frame">${qrHtml}</div>
+            <div class="sticker-cta">📱 Escanea y pide por WhatsApp</div>
+            ${wa ? `<div class="sticker-wa">${esc(wa)}</div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const url = els.url.value.trim() || defaultUrl;
+      const name = els.name.value.trim() || "Tu Negocio";
+      const sub = els.sub.value.trim() || "Escanea el QR y haz tu pedido por WhatsApp";
+      const wa = els.wa.value.trim();
+      const mode = els.layout.value;
+      const qrHtml = buildQrMarkup(url);
+
+      els.canvas.className = `layout-${mode}`;
+
+      if (mode === "hablador") {
+        els.canvas.innerHTML = renderHablador(qrHtml, name, sub, wa, url);
+      } else if (mode === "stickers-2") {
+        const card = renderSticker(qrHtml, name, sub, wa);
+        els.canvas.innerHTML = card + card;
+      } else {
+        const card = renderSticker(qrHtml, name, sub, wa);
+        els.canvas.innerHTML = card + card + card + card;
+      }
+    }
+
+    [els.url, els.name, els.sub, els.wa, els.layout].forEach(el => {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+
+    document.querySelectorAll(".swatch").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".swatch").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.documentElement.style.setProperty("--accent", btn.dataset.accent);
+        document.documentElement.style.setProperty("--accent-dark", btn.dataset.dark);
+      });
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    render();
+  </script>
+</body>
+</html>

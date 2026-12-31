@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio de Menús QR — Generador de Clientes en 2 Minutos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0F1115;
+      --surface: #171A21;
+      --surface-2: #1F242E;
+      --border: #2B313F;
+      --ink: #F5F7FA;
+      --muted: #98A2B3;
+      --accent: #FF5A36;
+      --green: #22C55E;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .header h1 { margin: 0; font-size: 16px; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #FFF; }
+    .btn-green { background: var(--green); color: #062111; }
+    .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.15fr 430px;
+      min-height: calc(100vh - 60px);
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .editor {
+      padding: 20px;
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+    }
+    .preview-pane {
+      background: #0A0C0F;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .phone-frame {
+      width: 375px;
+      max-width: 100%;
+      height: 740px;
+      border-radius: 34px;
+      border: 8px solid #262B36;
+      background: #FFF;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .phone-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .preview-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .preset-btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: #FF947A; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--ink);
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .field input[type="color"] { height: 38px; padding: 3px; cursor: pointer; }
+
+    .item-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 56px 1fr 110px 110px 34px;
+      gap: 8px;
+      align-items: center;
+    }
+    .item-row-desc {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .item-row input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--ink);
+      padding: 7px 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+    .del-btn {
+      background: rgba(248, 113, 113, 0.14);
+      color: #F87171;
+      border: none;
+      border-radius: 8px;
+      height: 32px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <a class="back-link" href="./index.html">← Panel</a>
+      <h1>Estudio de Menús QR (Producción en 2 min)</h1>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="btnAdd">+ Agregar producto</button>
+      <button class="btn btn-green" id="btnDownload">⬇ Descargar index.html del Cliente</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="editor">
+      <div class="card">
+        <h2>1. Plantillas Express por Nicho (1 clic)</h2>
+        <div class="presets">
+          <button class="preset-btn" onclick="loadPreset('licorera')">🍾 Licorera 31 Dic (Alta demanda hoy)</button>
+          <button class="preset-btn" onclick="loadPreset('burger')">🍔 Hamburguesería</button>
+          <button class="preset-btn" onclick="loadPreset('pizza')">🍕 Pizzería</button>
+          <button class="preset-btn" onclick="loadPreset('cafe')">☕ Cafetería &amp; Panadería</button>
+          <button class="preset-btn" onclick="loadPreset('barberia')">💈 Barbería / Servicios</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Datos del Negocio Cliente</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label>Nombre del negocio</label>
+            <input id="fNombre" />
+          </div>
+          <div class="field">
+            <label>Eslogan corto</label>
+            <input id="fTagline" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>WhatsApp pedidos (573...)</label>
+            <input id="fWa" />
+          </div>
+          <div class="field">
+            <label>Ciudad / Barrio</label>
+            <input id="fCiudad" />
+          </div>
+          <div class="field">
+            <label>Horario</label>
+            <input id="fHorario" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Valor domicilio (COP)</label>
+            <input id="fDomicilio" type="number" step="500" />
+          </div>
+          <div class="field">
+            <label>Emoji / Icono logo</label>
+            <input id="fEmoji" maxlength="4" />
+          </div>
+          <div class="field">
+            <label>Color de marca</label>
+            <input id="fColor" type="color" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 style="margin:0;">3. Productos / Servicios</h2>
+          <button class="btn btn-primary" style="padding:6px 11px; font-size:12px;" onclick="addItem()">+ Añadir</button>
+        </div>
+        <div id="itemsContainer"></div>
+      </div>
+    </section>
+
+    <aside class="preview-pane">
+      <div class="phone-frame">
+        <iframe id="previewFrame" title="Vista previa móvil"></iframe>
+      </div>
+      <div class="preview-note">
+        Vista previa 100% funcional (sin banner demo).<br/>
+        Al descargar obtienes un único archivo <code>index.html</code> listo para subir gratis a Netlify Drop o GitHub Pages.
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const PRESETS = {
+      licorera: {
+        nombre: 'Estanco Express 24/7',
+        tagline: 'Licores fríos y pasabocas directo a tu puerta en 25 min',
+        wa: '573001234567',
+        ciudad: 'Domicilios en toda la zona',
+        horario: 'Abierto hoy hasta las 4:00 a.m.',
+        domicilio: 5000,
+        emoji: '🍾',
+        color: '#C2410C',
+        items: [
+          { emoji: '🥃', nombre: 'Aguardiente Antioqueño Sin Azúcar (750ml)', categoria: 'Aguardiente', precio: 52000, desc: 'Botella sellada + hielo gratis en pedidos desde $100k.', popular: true },
+          { emoji: '🥃', nombre: 'Ron Viejo de Caldas 3 Años (750ml)', categoria: 'Ron', precio: 64000, desc: 'Clásico colombiano, ideal para celebrar Fin de Año.', popular: true },
+          { emoji: '🍺', nombre: 'Sixpack Club Colombia Dorada', categoria: 'Cervezas', precio: 24000, desc: '6 latas bien frías listas para destapar.', popular: true },
+          { emoji: '🍾', nombre: 'Combo Fiesta 31 Dic (Aguardiente + 6 Cervezas + Hielo)', categoria: 'Combos', precio: 78000, desc: 'Ahorra $6.000 llevando el combo completo de celebración.', popular: true },
+          { emoji: '🧊', nombre: 'Bolsa de Hielo 3kg + 2 Sodas', categoria: 'Mezcladores', precio: 12000, desc: 'Hielo cristalino y mezcladores fríos.', popular: false }
+        ]
+      },
+      burger: {
+        nombre: 'La Esquina Burger',
+        tagline: 'Hamburguesas artesanales a la parrilla · Pedidos sin filas',
+        wa: '573001234567',
+        ciudad: 'Bogotá / Medellín',
+        horario: 'Lun–Dom 12:00 m. – 11:00 p.m.',
+        domicilio: 4500,
+        emoji: '🍔',
+        color: '#D94E28',
+        items: [
+          { emoji: '🍔', nombre: 'Doble Smash Artesanal', categoria: 'Hamburguesas', precio: 24000, desc: '200g carne angus, doble cheddar, tocineta crocante y salsa de la casa.', popular: true },
+          { emoji: '🍔', nombre: 'Clásica de Barrio', categoria: 'Hamburguesas', precio: 18500, desc: '150g res a la parrilla, queso doble crema, vegetales frescos y pan brioche.', popular: false },
+          { emoji: '🍟', nombre: 'Salchipapa Suprema (Para 2)', categoria: 'Para Compartir', precio: 26000, desc: 'Papa criolla y francesa, salchicha ranchera, pollo desmechado y queso gratinado.', popular: true },
+          { emoji: '🥤', nombre: 'Limonada de Coco Natural', categoria: 'Bebidas', precio: 9500, desc: 'Cremosa, preparada al momento.', popular: false }
+        ]
+      },
+      pizza: {
+        nombre: 'Pizzería Don Napoli',
+        tagline: 'Masa madre horneada al momento · Domicilios rápidos',
+        wa: '573001234567',
+        ciudad: 'Cobertura local',
+        horario: 'Mar–Dom 4:00 p.m. – 11:30 p.m.',
+        domicilio: 4000,
+        emoji: '🍕',
+        color: '#B91C1C',
+        items: [
+          { emoji: '🍕', nombre: 'Pizza Pepperoni Grande (8 porc.)', categoria: 'Pizzas', precio: 36000, desc: 'Salsa napolitana artesanal, mozzarella fresca y doble pepperoni.', popular: true },
+          { emoji: '🍕', nombre: 'Pizza Pollo con Champiñones', categoria: 'Pizzas', precio: 38000, desc: 'Pollo en salsa cremosa, champiñones salteados y orégano.', popular: true },
+          { emoji: '🥖', nombre: 'Palitos de Ajo y Queso (6 und.)', categoria: 'Entradas', precio: 14000, desc: 'Horneados con mantequilla de ajo y dip napolitano.', popular: false },
+          { emoji: '🥤', nombre: 'Gaseosa 1.5L Bien Fría', categoria: 'Bebidas', precio: 8500, desc: 'Coca-Cola, Premio o Sprite.', popular: false }
+        ]
+      },
+      cafe: {
+        nombre: 'Tostado & Panadería',
+        tagline: 'Café de origen colombiano y horneado fresco cada mañana',
+        wa: '573001234567',
+        ciudad: 'Barrio Chapinero / Poblado',
+        horario: 'Todos los días 7:00 a.m. – 8:00 p.m.',
+        domicilio: 3500,
+        emoji: '☕',
+        color: '#92400E',
+        items: [
+          { emoji: '☕', nombre: 'Cappuccino de Origen (12 oz)', categoria: 'Café', precio: 7500, desc: 'Espresso doble del Huila con leche vaporizada sedosa.', popular: true },
+          { emoji: '🥐', nombre: 'Croissant de Almendras', categoria: 'Panadería', precio: 8500, desc: 'Hojaldre francés relleno de crema de almendra tostada.', popular: true },
+          { emoji: '🧀', nombre: 'Combo Desayuno (Pandebono + Café)', categoria: 'Combos', precio: 12000, desc: '2 pandebonos calientes recién salidos del horno + americano o latte.', popular: true }
+        ]
+      },
+      barberia: {
+        nombre: 'Barber Club Urbano',
+        tagline: 'Agenda tu corte o combo directo por WhatsApp sin esperas',
+        wa: '573001234567',
+        ciudad: 'Sede Principal',
+        horario: 'Lun–Sáb 9:00 a.m. – 8:00 p.m.',
+        domicilio: 0,
+        emoji: '💈',
+        color: '#1D4ED8',
+        items: [
+          { emoji: '✂️', nombre: 'Corte Fade / Clásico + Peinado', categoria: 'Cortes', precio: 25000, desc: 'Asesoría de estilo, lavado rápido y acabado con navaja.', popular: true },
+          { emoji: '🪒', nombre: 'Combo Corte + Barba + Toalla Caliente', categoria: 'Combos', precio: 38000, desc: 'Perfilado completo de barba, hidratación y corte premium.', popular: true },
+          { emoji: '🧴', nombre: 'Cera Mate Fijación Fuerte (100g)', categoria: 'Productos', precio: 28000, desc: 'Acabado natural sin brillo, fácil de lavar.', popular: false }
+        ]
+      }
+    };
+
+    let data = structuredClone(PRESETS.licorera);
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function syncFormFromData() {
+      $('fNombre').value = data.nombre;
+      $('fTagline').value = data.tagline;
+      $('fWa').value = data.wa;
+      $('fCiudad').value = data.ciudad;
+      $('fHorario').value = data.horario;
+      $('fDomicilio').value = data.domicilio;
+      $('fEmoji').value = data.emoji;
+      $('fColor').value = data.color;
+      renderItems();
+      updatePreview();
+    }
+
+    function renderItems() {
+      const box = $('itemsContainer');
+      box.innerHTML = data.items.map((it, i) => `
+        <div class="item-row">
+          <input value="${esc(it.emoji)}" onchange="setItem(${i},'emoji',this.value)" title="Emoji" />
+          <input value="${esc(it.nombre)}" oninput="setItem(${i},'nombre',this.value)" placeholder="Nombre del producto" />
+          <input value="${esc(it.categoria)}" oninput="setItem(${i},'categoria',this.value)" placeholder="Categoría" />
+          <input type="number" step="500" value="${Number(it.precio||0)}" oninput="setItem(${i},'precio',Number(this.value))" placeholder="Precio" />
+          <button class="del-btn" onclick="delItem(${i})" title="Eliminar">✕</button>
+          <div class="item-row-desc">
+            <input value="${esc(it.desc)}" oninput="setItem(${i},'desc',this.value)" placeholder="Descripción corta apetitosa" />
+            <label class="check-label">
+              <input type="checkbox" ${it.popular ? 'checked' : ''} onchange="setItem(${i},'popular',this.checked)" />
+              Más pedido
+            </label>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.loadPreset = function(key) {
+      data = structuredClone(PRESETS[key]);
+      syncFormFromData();
+    };
+
+    window.setItem = function(i, field, val) {
+      data.items[i][field] = val;
+      updatePreview();
+    };
+
+    window.delItem = function(i) {
+      data.items.splice(i, 1);
+      renderItems();
+      updatePreview();
+    };
+
+    window.addItem = function() {
+      data.items.push({ emoji: '✨', nombre: 'Nuevo Producto', categoria: 'Destacados', precio: 15000, desc: 'Descripción breve del producto.', popular: false });
+      renderItems();
+      updatePreview();
+    };
+
+    $('btnAdd').addEventListener('click', window.addItem);
+
+    ['fNombre','fTagline','fWa','fCiudad','fHorario','fDomicilio','fEmoji','fColor'].forEach(id => {
+      $(id).addEventListener('input', () => {
+        data.nombre = $('fNombre').value;
+        data.tagline = $('fTagline').value;
+        data.wa = $('fWa').value;
+        data.ciudad = $('fCiudad').value;
+        data.horario = $('fHorario').value;
+        data.domicilio = Number($('fDomicilio').value || 0);
+        data.emoji = $('fEmoji').value || '🍽️';
+        data.color = $('fColor').value || '#D94E28';
+        updatePreview();
+      });
+    });
+
+    function buildClientHTML(cfg) {
+      const safeJson = JSON.stringify(cfg).replace(/<\/script>/gi, '<\\/script>');
+      return `<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>${esc(cfg.nombre)} — Menú Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#FAF8F5;--card:#FFFFFF;--ink:#18181B;--muted:#6B7280;--brand:${esc(cfg.color)};--border:#EAE6DF;--wa:#1FAF55}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:96px}
+  .wrap{max-width:520px;margin:0 auto;padding:14px}
+  .hero{background:linear-gradient(135deg,#18181B 0%,var(--brand) 140%);color:#FFF;border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(0,0,0,.14)}
+  .hero-top{display:flex;gap:12px;align-items:center}
+  .logo{width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+  .hero h1{margin:0;font-size:20px;line-height:1.15}
+  .hero p{margin:4px 0 0;font-size:12.5px;opacity:.88}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);font-size:11px}
+  .pill{background:rgba(255,255,255,.14);padding:4px 9px;border-radius:999px}
+  .search{width:100%;margin:14px 0 10px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--border);background:#FFF;font-family:inherit;font-size:14px;outline:none}
+  .search:focus{border-color:var(--brand)}
+  .cats{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+  .cat{border:1px solid var(--border);background:#FFF;color:var(--muted);padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
+  .cat.active{background:var(--brand);border-color:var(--brand);color:#FFF}
+  .list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  .item{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:12px;display:flex;gap:12px;align-items:center}
+  .thumb{width:54px;height:54px;border-radius:13px;background:#F4F1EC;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+  .info{flex:1;min-width:0}
+  .tag{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;background:#FEF3C7;color:#B45309;padding:2px 7px;border-radius:999px;margin-bottom:3px}
+  .name{font-size:14.5px;font-weight:800;margin:0}
+  .desc{font-size:12px;color:var(--muted);margin:2px 0 6px}
+  .bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .price{font-size:14.5px;font-weight:800;color:var(--brand)}
+  .add-btn{background:var(--brand);color:#FFF;border:none;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .qty{display:flex;align-items:center;gap:8px;background:#F4F1EC;border-radius:10px;padding:3px}
+  .qty button{width:26px;height:26px;border:none;border-radius:7px;background:#FFF;font-weight:800;cursor:pointer}
+  .cart-bar{position:fixed;left:12px;right:12px;bottom:14px;max-width:496px;margin:0 auto;background:var(--wa);color:#FFF;border:none;border-radius:16px;padding:14px 18px;display:none;align-items:center;justify-content:space-between;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 12px 30px rgba(31,175,85,.35);z-index:20}
+  .cart-bar.show{display:flex}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:40}
+  .overlay.open{display:flex}
+  .sheet{background:#FFF;width:100%;max-width:520px;max-height:90vh;border-radius:22px 22px 0 0;padding:18px;overflow-y:auto}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .sheet-head h2{margin:0;font-size:17px}
+  .close{background:#F3F4F6;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px}
+  .field{margin-bottom:10px}
+  .field label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+  .field input,.field select,.field textarea{width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--border);font-family:inherit;font-size:14px}
+  .sum{background:#FAF8F5;border-radius:12px;padding:12px;margin:12px 0;font-size:14px}
+  .sum-row{display:flex;justify-content:space-between;margin-bottom:5px}
+  .sum-row.total{font-weight:800;font-size:16px;padding-top:6px;border-top:1px dashed var(--border);margin-bottom:0}
+  .wa-send{width:100%;background:var(--wa);color:#FFF;border:none;border-radius:13px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="logo" id="hLogo"></div>
+      <div><h1 id="hName"></h1><p id="hTag"></p></div>
+    </div>
+    <div class="pills">
+      <span class="pill" id="hCity"></span>
+      <span class="pill" id="hHours"></span>
+      <span class="pill" id="hDelivery"></span>
+    </div>
+  </header>
+  <input class="search" id="search" placeholder="Buscar producto..." />
+  <div class="cats" id="cats"></div>
+  <div class="list" id="list"></div>
+</div>
+<button class="cart-bar" id="cartBar">
+  <span id="cartCount">Ver pedido</span>
+  <span id="cartTotal">$0</span>
+</button>
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <div class="sheet-head"><h2>Tu Pedido</h2><button class="close" id="closeSheet">✕</button></div>
+    <div id="cartLines"></div>
+    <div class="field"><label>Modalidad</label><select id="fMode"><option value="domicilio">Domicilio</option><option value="recoger">Recoger en local</option></select></div>
+    <div class="field"><label>Tu nombre</label><input id="fClient" placeholder="Ej: Camilo" /></div>
+    <div class="field" id="addrWrap"><label>Dirección / Barrio</label><input id="fAddr" placeholder="Ej: Calle 45 # 12-30 Apto 302" /></div>
+    <div class="field"><label>Medio de pago</label><select id="fPay"><option>Nequi</option><option>Daviplata</option><option>Bre-B / Transferencia</option><option>Efectivo</option></select></div>
+    <div class="field"><label>Notas (opcional)</label><textarea id="fNotes" rows="2" placeholder="Sin cebolla, traer cambio de $50k..."></textarea></div>
+    <div class="sum" id="sumBox"></div>
+    <button class="wa-send" id="btnSend">Enviar pedido por WhatsApp</button>
+  </div>
+</div>
+<script>
+const CFG=${safeJson};
+const cart={};let activeCat='Todos';
+const fmt=n=>'$'+Number(n||0).toLocaleString('es-CO');
+const $=id=>document.getElementById(id);
+$('hLogo').textContent=CFG.emoji;$('hName').textContent=CFG.nombre;$('hTag').textContent=CFG.tagline;
+$('hCity').textContent='📍 '+CFG.ciudad;$('hHours').textContent='🕒 '+CFG.horario;
+$('hDelivery').textContent=CFG.domicilio>0?'🛵 Domicilio '+fmt(CFG.domicilio):'✅ Sin costo adicional';
+const categories=['Todos',...new Set(CFG.items.map(i=>i.categoria))];
+function renderCats(){
+  $('cats').innerHTML=categories.map(c=>'<button class="cat '+(c===activeCat?'active':'')+'" onclick="setCat(\\''+c.replace(/'/g,"\\\\'")+'\\')">'+c+'</button>').join('');
+}
+window.setCat=c=>{activeCat=c;renderCats();renderList()};
+window.chg=(i,d)=>{cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];renderList();renderBar();if($('overlay').classList.contains('open'))renderSheet()};
+function renderList(){
+  const q=$('search').value.toLowerCase().trim();
+  const rows=CFG.items.map((it,idx)=>({...it,idx})).filter(it=>(activeCat==='Todos'||it.categoria===activeCat)&&(!q||it.nombre.toLowerCase().includes(q)||it.desc.toLowerCase().includes(q)));
+  $('list').innerHTML=rows.map(it=>{
+    const n=cart[it.idx]||0;
+    return '<div class="item"><div class="thumb">'+it.emoji+'</div><div class="info">'+(it.popular?'<span class="tag">Más pedido</span>':'')+'<p class="name">'+it.nombre+'</p><p class="desc">'+it.desc+'</p><div class="bottom"><span class="price">'+fmt(it.precio)+'</span>'+(n?'<div class="qty"><button onclick="chg('+it.idx+',-1)">-</button><span>'+n+'</span><button onclick="chg('+it.idx+',1)">+</button></div>':'<button class="add-btn" onclick="chg('+it.idx+',1)">Agregar</button>')+'</div></div></div>';
+  }).join('');
+}
+function calc(){
+  let qty=0,sub=0;
+  Object.entries(cart).forEach(([i,n])=>{qty+=n;sub+=CFG.items[i].precio*n});
+  const del=($('fMode').value==='domicilio'?Number(CFG.domicilio||0):0);
+  return {qty,sub,del,total:sub+del};
+}
+function renderBar(){
+  const {qty,sub}=calc();
+  $('cartBar').classList.toggle('show',qty>0);
+  $('cartCount').textContent='Ver pedido ('+qty+')';
+  $('cartTotal').textContent=fmt(sub);
+}
+function renderSheet(){
+  const entries=Object.entries(cart);
+  if(!entries.length){$('overlay').classList.remove('open');return}
+  $('cartLines').innerHTML=entries.map(([i,n])=>'<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #EEE;font-size:13.5px"><span><strong>'+n+'x</strong> '+CFG.items[i].nombre+'</span><span>'+fmt(CFG.items[i].precio*n)+'</span></div>').join('');
+  const {sub,del,total}=calc();
+  $('addrWrap').style.display=$('fMode').value==='domicilio'?'block':'none';
+  $('sumBox').innerHTML='<div class="sum-row"><span>Subtotal</span><span>'+fmt(sub)+'</span></div>'+(del?'<div class="sum-row"><span>Domicilio</span><span>'+fmt(del)+'</span></div>':'')+'<div class="sum-row total"><span>Total</span><span>'+fmt(total)+'</span></div>';
+}
+$('search').addEventListener('input',renderList);
+$('cartBar').addEventListener('click',()=>{$('overlay').classList.add('open');renderSheet()});
+$('closeSheet').addEventListener('click',()=>$('overlay').classList.remove('open'));
+$('fMode').addEventListener('change',renderSheet);
+$('btnSend').addEventListener('click',()=>{
+  const {sub,del,total}=calc();
+  const lines=Object.entries(cart).map(([i,n])=>'• '+n+'x '+CFG.items[i].nombre+' ('+fmt(CFG.items[i].precio*n)+')').join('\\n');
+  const mode=$('fMode').value==='domicilio'?'Domicilio':'Recoger en local';
+  const msg=['*Nuevo pedido — '+CFG.nombre+'*','',lines,'','*Modalidad:* '+mode,$('fClient').value?'*Cliente:* '+$('fClient').value:'',$('fMode').value==='domicilio'&&$('fAddr').value?'*Dirección:* '+$('fAddr').value:'','*Pago:* '+$('fPay').value,$('fNotes').value?'*Notas:* '+$('fNotes').value:'','*Total a pagar:* '+fmt(total)].filter(Boolean).join('\\n');
+  const wa=String(CFG.wa||'').replace(/\\D/g,'');
+  window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(msg),'_blank');
+});
+renderCats();renderList();
+<\/script>
+</body>
+</html>`;
+    }
+
+    function updatePreview() {
+      $('previewFrame').srcdoc = buildClientHTML(data);
+    }
+
+    $('btnDownload').addEventListener('click', () => {
+      const html = buildClientHTML(data);
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const slug = (data.nombre || 'menu').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `index-${slug || 'cliente'}.html`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    syncFormFromData();
+  </script>
+</body>
+</html>

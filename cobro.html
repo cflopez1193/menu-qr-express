@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotizador y Cuenta de Cobro Colombia — PDF con Firma Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0F1115;
+      --surface: #171A21;
+      --surface-2: #1F242E;
+      --border: #2B313F;
+      --ink: #F5F7FA;
+      --muted: #98A2B3;
+      --accent: #FF5A36;
+      --green: #22C55E;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .back {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .topbar h1 { margin: 0; font-size: 16px; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #FFF; }
+    .btn-wa { background: #1FAF55; color: #FFF; }
+    .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 20px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .form-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .form-panel h2 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .preset {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .preset:hover { border-color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--ink);
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    canvas#sigPad {
+      width: 100%;
+      height: 92px;
+      background: #FFF;
+      border-radius: 10px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Hoja imprimible */
+    .paper {
+      background: #FFFFFF;
+      color: #18181B;
+      border-radius: 16px;
+      padding: 36px 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      min-height: 780px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #18181B;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      gap: 16px;
+    }
+    .doc-badge {
+      display: inline-block;
+      background: #18181B;
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .doc-title { margin: 0; font-size: 24px; font-weight: 800; }
+    .doc-meta { text-align: right; font-size: 13px; color: #52525B; }
+    .doc-meta strong { color: #18181B; display: block; font-size: 15px; }
+
+    .parties {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .party-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    .party-box small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #64748B;
+      margin-bottom: 4px;
+    }
+    .party-box strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
+
+    table.doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+    }
+    table.doc-table th {
+      text-align: left;
+      background: #18181B;
+      color: #FFF;
+      padding: 9px 12px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    table.doc-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #E4E4E7;
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .total-box {
+      margin-left: auto;
+      width: 260px;
+      background: #F8FAFC;
+      border: 1.5px solid #18181B;
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 17px;
+      margin-bottom: 22px;
+    }
+    .pay-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .legal {
+      font-size: 11.5px;
+      color: #52525B;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+    .sig-area {
+      margin-top: 12px;
+      width: 240px;
+      text-align: center;
+    }
+    .sig-area img { max-height: 62px; display: block; margin: 0 auto 4px; }
+    .sig-line { border-top: 1px solid #18181B; padding-top: 6px; font-size: 12px; }
+
+    @media print {
+      body { background: #FFF; }
+      .topbar, .form-panel { display: none !important; }
+      .layout { display: block; padding: 0; margin: 0; max-width: 100%; }
+      .paper { box-shadow: none; border-radius: 0; padding: 12mm; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back" href="./index.html">← Panel</a>
+      <h1>Cotizador y Cuenta de Cobro Colombia (PDF)</h1>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-wa" id="btnWa">Enviar resumen por WhatsApp</button>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="form-panel">
+      <h2>Plantillas rápidas</h2>
+      <div class="presets">
+        <button class="preset" onclick="setQuick('menu55')">Menú QR ($55.000)</button>
+        <button class="preset" onclick="setQuick('menu80')">Menú QR Pro ($80.000)</button>
+        <button class="preset" onclick="setQuick('mensual')">Mantenimiento ($15.000)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Tipo de documento</label>
+          <select id="dTipo">
+            <option value="CUENTA DE COBRO">Cuenta de Cobro</option>
+            <option value="COTIZACIÓN COMERCIAL">Cotización Comercial</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Consecutivo N.º</label>
+          <input id="dNum" value="001" />
+        </div>
+      </div>
+
+      <h2>Tus datos (Emisor)</h2>
+      <div class="field"><label>Tu nombre completo</label><input id="eNombre" value="Cristian — Servicios Digitales" /></div>
+      <div class="grid-2">
+        <div class="field"><label>Cédula / RUT</label><input id="eDoc" placeholder="C.C. 1.000.000.000" /></div>
+        <div class="field"><label>Ciudad</label><input id="eCiudad" value="Colombia" /></div>
+      </div>
+      <div class="field"><label>Datos de pago (Nequi / Daviplata / Bre-B)</label><input id="ePago" value="Nequi / Bre-B: 300 000 0000" /></div>
+
+      <h2>Datos del cliente</h2>
+      <div class="grid-2">
+        <div class="field"><label>Nombre / Negocio</label><input id="cNombre" value="Restaurante Cliente" /></div>
+        <div class="field"><label>NIT / Cédula (opcional)</label><input id="cDoc" placeholder="NIT o C.C." /></div>
+      </div>
+
+      <h2>Concepto y valor</h2>
+      <div class="field"><label>Descripción del servicio</label><textarea id="iDesc" rows="3">Diseño y montaje de Menú Digital QR con carrito de pedidos directo a WhatsApp + diseño imprimible de hablador QR y entrega en línea sin comisiones.</textarea></div>
+      <div class="grid-2">
+        <div class="field"><label>Cantidad</label><input id="iQty" type="number" value="1" min="1" /></div>
+        <div class="field"><label>Valor unitario (COP)</label><input id="iPrice" type="number" value="55000" step="1000" /></div>
+      </div>
+
+      <h2>Firma digital (mouse o dedo)</h2>
+      <canvas id="sigPad" width="380" height="92"></canvas>
+      <div style="margin-top:6px; text-align:right;">
+        <button class="btn btn-ghost" style="padding:5px 10px; font-size:11.5px;" id="btnClearSig">Limpiar firma</button>
+      </div>
+    </section>
+
+    <section class="paper" id="paper">
+      <div>
+        <div class="doc-top">
+          <div>
+            <span class="doc-badge" id="pTipo">CUENTA DE COBRO</span>
+            <h2 class="doc-title" id="pTitle">Documento N.º 001</h2>
+          </div>
+          <div class="doc-meta">
+            <strong id="pFecha"></strong>
+            <span id="pCiudad"></span>
+          </div>
+        </div>
+
+        <div class="parties">
+          <div class="party-box">
+            <small>De (Prestador del servicio)</small>
+            <strong id="pEmisor"></strong>
+            <span id="pEmisorDoc"></span>
+          </div>
+          <div class="party-box">
+            <small>Para (Cliente)</small>
+            <strong id="pCliente"></strong>
+            <span id="pClienteDoc"></span>
+          </div>
+        </div>
+
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Concepto / Descripción</th>
+              <th class="num" style="width:70px;">Cant.</th>
+              <th class="num" style="width:125px;">Unitario</th>
+              <th class="num" style="width:125px;">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="pDesc"></td>
+              <td class="num" id="pQty"></td>
+              <td class="num" id="pUnit"></td>
+              <td class="num" id="pSub"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="total-box">
+          <span>TOTAL COP</span>
+          <span id="pTotal"></span>
+        </div>
+
+        <div class="pay-box">
+          <strong>Medios de pago habilitados:</strong> <span id="pPago"></span>
+        </div>
+
+        <div class="legal" id="pLegal"></div>
+      </div>
+
+      <div class="sig-area">
+        <img id="sigImg" alt="" style="display:none;" />
+        <div class="sig-line">
+          <strong id="pSigName"></strong><br />
+          <span id="pSigDoc"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => '$' + Number(n || 0).toLocaleString('es-CO');
+
+    function renderDoc() {
+      const tipo = $('dTipo').value;
+      const num = $('dNum').value || '001';
+      const qty = Math.max(1, Number($('iQty').value || 1));
+      const price = Number($('iPrice').value || 0);
+      const total = qty * price;
+
+      $('pTipo').textContent = tipo;
+      $('pTitle').textContent = `${tipo === 'CUENTA DE COBRO' ? 'Cuenta de Cobro' : 'Cotización'} N.º ${num}`;
+      $('pFecha').textContent = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
+      $('pCiudad').textContent = $('eCiudad').value;
+      $('pEmisor').textContent = $('eNombre').value;
+      $('pEmisorDoc').textContent = $('eDoc').value || 'Persona Natural';
+      $('pCliente').textContent = $('cNombre').value;
+      $('pClienteDoc').textContent = $('cDoc').value || 'Cliente';
+      $('pDesc').textContent = $('iDesc').value;
+      $('pQty').textContent = qty;
+      $('pUnit').textContent = fmt(price);
+      $('pSub').textContent = fmt(total);
+      $('pTotal').textContent = fmt(total);
+      $('pPago').textContent = $('ePago').value;
+      $('pSigName').textContent = $('eNombre').value;
+      $('pSigDoc').textContent = $('eDoc').value;
+
+      $('pLegal').textContent = tipo === 'CUENTA DE COBRO'
+        ? 'Certifico bajo la gravedad de juramento que soy persona natural no responsable de IVA (Art. 437 del Estatuto Tributario) y solicito no practicar retención en la fuente en los términos del Art. 383 del Estatuto Tributario cuando aplique.'
+        : 'Cotización válida por 7 días calendario. Entrega del servicio en menos de 24 horas hábiles tras confirmación y envío de la lista de productos/precios. Sin mensualidades obligatorias ni comisiones por pedido.';
+    }
+
+    window.setQuick = function(key) {
+      if (key === 'menu55') {
+        $('iDesc').value = 'Diseño y montaje de Menú Digital QR con carrito de pedidos directo a WhatsApp + diseño imprimible de hablador QR (Precio de lanzamiento, pago único).';
+        $('iPrice').value = 55000;
+      } else if (key === 'menu80') {
+        $('iDesc').value = 'Paquete Pro: Menú Digital QR con pedidos a WhatsApp + 2 diseños de habladores/stickers QR + configuración personalizada y 2 actualizaciones incluidas.';
+        $('iPrice').value = 80000;
+      } else {
+        $('iDesc').value = 'Actualización mensual de catálogo, precios, promociones y soporte del Menú Digital QR.';
+        $('iPrice').value = 15000;
+      }
+      renderDoc();
+    };
+
+    ['dTipo','dNum','eNombre','eDoc','eCiudad','ePago','cNombre','cDoc','iDesc','iQty','iPrice']
+      .forEach(id => $(id).addEventListener('input', renderDoc));
+
+    // Firma digital
+    const canvas = $('sigPad');
+    const ctx = canvas.getContext('2d');
+    ctx.strokeStyle = '#18181B';
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = 'round';
+    let drawing = false;
+
+    function pos(e) {
+      const r = canvas.getBoundingClientRect();
+      const pt = e.touches ? e.touches[0] : e;
+      return { x: (pt.clientX - r.left) * (canvas.width / r.width), y: (pt.clientY - r.top) * (canvas.height / r.height) };
+    }
+    function start(e) { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
+    function move(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = pos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      $('sigImg').src = canvas.toDataURL();
+      $('sigImg').style.display = 'block';
+    }
+    function stop() { drawing = false; }
+
+    canvas.addEventListener('mousedown', start);
+    canvas.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', stop);
+    canvas.addEventListener('touchstart', start, { passive: false });
+    canvas.addEventListener('touchmove', move, { passive: false });
+    window.addEventListener('touchend', stop);
+
+    $('btnClearSig').addEventListener('click', () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      $('sigImg').style.display = 'none';
+    });
+
+    $('btnWa').addEventListener('click', () => {
+      const total = Math.max(1, Number($('iQty').value || 1)) * Number($('iPrice').value || 0);
+      const msg = `*${$('dTipo').value} N.º ${$('dNum').value}*\nPara: ${$('cNombre').value}\nConcepto: ${$('iDesc').value}\n*Total:* ${fmt(total)} COP\n*Pago:* ${$('ePago').value}\n\nQuedo atento apenas realices la confirmación para entregar todo listo.`;
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+    });
+
+    renderDoc();
+  </script>
+</body>
+</html>
