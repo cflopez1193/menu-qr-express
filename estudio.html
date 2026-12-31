@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Estudio de Menús QR — Generador de Clientes en 2 Minutos</title>
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'none';" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -291,7 +293,7 @@
 
     <aside class="preview-pane">
       <div class="phone-frame">
-        <iframe id="previewFrame" title="Vista previa móvil"></iframe>
+        <iframe id="previewFrame" title="Vista previa móvil" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
       </div>
       <div class="preview-note">
         Vista previa 100% funcional (sin banner demo).<br/>
@@ -462,18 +464,22 @@
     });
 
     function buildClientHTML(cfg) {
-      const safeJson = JSON.stringify(cfg).replace(/<\/script>/gi, '<\\/script>');
+      const safeColor = /^#[0-9a-fA-F]{6}$/.test(cfg.color || '') ? cfg.color : '#D94E28';
+      const safeCfg = { ...cfg, color: safeColor, wa: String(cfg.wa || '').replace(/\D/g, '').slice(0, 15) };
+      const safeJson = JSON.stringify(safeCfg).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
       return `<!DOCTYPE html>
 <html lang="es-CO">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>${esc(cfg.nombre)} — Menú Digital</title>
+<meta name="referrer" content="no-referrer" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'none';" />
+<title>${esc(safeCfg.nombre)} — Menú Digital</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
-  :root{--bg:#FAF8F5;--card:#FFFFFF;--ink:#18181B;--muted:#6B7280;--brand:${esc(cfg.color)};--border:#EAE6DF;--wa:#1FAF55}
+  :root{--bg:#FAF8F5;--card:#FFFFFF;--ink:#18181B;--muted:#6B7280;--brand:${safeColor};--border:#EAE6DF;--wa:#1FAF55}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:96px}
   .wrap{max-width:520px;margin:0 auto;padding:14px}
@@ -557,22 +563,23 @@
 const CFG=${safeJson};
 const cart={};let activeCat='Todos';
 const fmt=n=>'$'+Number(n||0).toLocaleString('es-CO');
+const escH=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
 $('hLogo').textContent=CFG.emoji;$('hName').textContent=CFG.nombre;$('hTag').textContent=CFG.tagline;
 $('hCity').textContent='📍 '+CFG.ciudad;$('hHours').textContent='🕒 '+CFG.horario;
 $('hDelivery').textContent=CFG.domicilio>0?'🛵 Domicilio '+fmt(CFG.domicilio):'✅ Sin costo adicional';
 const categories=['Todos',...new Set(CFG.items.map(i=>i.categoria))];
 function renderCats(){
-  $('cats').innerHTML=categories.map(c=>'<button class="cat '+(c===activeCat?'active':'')+'" onclick="setCat(\\''+c.replace(/'/g,"\\\\'")+'\\')">'+c+'</button>').join('');
+  $('cats').innerHTML=categories.map((c,ci)=>'<button class="cat '+(c===activeCat?'active':'')+'" data-ci="'+ci+'">'+escH(c)+'</button>').join('');
+  $('cats').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{activeCat=categories[Number(b.dataset.ci)];renderCats();renderList()}));
 }
-window.setCat=c=>{activeCat=c;renderCats();renderList()};
 window.chg=(i,d)=>{cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];renderList();renderBar();if($('overlay').classList.contains('open'))renderSheet()};
 function renderList(){
   const q=$('search').value.toLowerCase().trim();
   const rows=CFG.items.map((it,idx)=>({...it,idx})).filter(it=>(activeCat==='Todos'||it.categoria===activeCat)&&(!q||it.nombre.toLowerCase().includes(q)||it.desc.toLowerCase().includes(q)));
   $('list').innerHTML=rows.map(it=>{
     const n=cart[it.idx]||0;
-    return '<div class="item"><div class="thumb">'+it.emoji+'</div><div class="info">'+(it.popular?'<span class="tag">Más pedido</span>':'')+'<p class="name">'+it.nombre+'</p><p class="desc">'+it.desc+'</p><div class="bottom"><span class="price">'+fmt(it.precio)+'</span>'+(n?'<div class="qty"><button onclick="chg('+it.idx+',-1)">-</button><span>'+n+'</span><button onclick="chg('+it.idx+',1)">+</button></div>':'<button class="add-btn" onclick="chg('+it.idx+',1)">Agregar</button>')+'</div></div></div>';
+    return '<div class="item"><div class="thumb">'+escH(it.emoji)+'</div><div class="info">'+(it.popular?'<span class="tag">Más pedido</span>':'')+'<p class="name">'+escH(it.nombre)+'</p><p class="desc">'+escH(it.desc)+'</p><div class="bottom"><span class="price">'+fmt(it.precio)+'</span>'+(n?'<div class="qty"><button onclick="chg('+it.idx+',-1)">-</button><span>'+n+'</span><button onclick="chg('+it.idx+',1)">+</button></div>':'<button class="add-btn" onclick="chg('+it.idx+',1)">Agregar</button>')+'</div></div></div>';
   }).join('');
 }
 function calc(){
@@ -590,7 +597,7 @@ function renderBar(){
 function renderSheet(){
   const entries=Object.entries(cart);
   if(!entries.length){$('overlay').classList.remove('open');return}
-  $('cartLines').innerHTML=entries.map(([i,n])=>'<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #EEE;font-size:13.5px"><span><strong>'+n+'x</strong> '+CFG.items[i].nombre+'</span><span>'+fmt(CFG.items[i].precio*n)+'</span></div>').join('');
+  $('cartLines').innerHTML=entries.map(([i,n])=>'<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #EEE;font-size:13.5px"><span><strong>'+n+'x</strong> '+escH(CFG.items[i].nombre)+'</span><span>'+fmt(CFG.items[i].precio*n)+'</span></div>').join('');
   const {sub,del,total}=calc();
   $('addrWrap').style.display=$('fMode').value==='domicilio'?'block':'none';
   $('sumBox').innerHTML='<div class="sum-row"><span>Subtotal</span><span>'+fmt(sub)+'</span></div>'+(del?'<div class="sum-row"><span>Domicilio</span><span>'+fmt(del)+'</span></div>':'')+'<div class="sum-row total"><span>Total</span><span>'+fmt(total)+'</span></div>';
@@ -604,8 +611,8 @@ $('btnSend').addEventListener('click',()=>{
   const lines=Object.entries(cart).map(([i,n])=>'• '+n+'x '+CFG.items[i].nombre+' ('+fmt(CFG.items[i].precio*n)+')').join('\\n');
   const mode=$('fMode').value==='domicilio'?'Domicilio':'Recoger en local';
   const msg=['*Nuevo pedido — '+CFG.nombre+'*','',lines,'','*Modalidad:* '+mode,$('fClient').value?'*Cliente:* '+$('fClient').value:'',$('fMode').value==='domicilio'&&$('fAddr').value?'*Dirección:* '+$('fAddr').value:'','*Pago:* '+$('fPay').value,$('fNotes').value?'*Notas:* '+$('fNotes').value:'','*Total a pagar:* '+fmt(total)].filter(Boolean).join('\\n');
-  const wa=String(CFG.wa||'').replace(/\\D/g,'');
-  window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(msg),'_blank');
+  const wa=String(CFG.wa||'').replace(/\\D/g,'').slice(0,15);
+  window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
 });
 renderCats();renderList();
 <\/script>

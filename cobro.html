@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cotizador y Cuenta de Cobro Colombia — PDF con Firma Digital</title>
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'none';" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -472,7 +474,7 @@
     $('btnWa').addEventListener('click', () => {
       const total = Math.max(1, Number($('iQty').value || 1)) * Number($('iPrice').value || 0);
       const msg = `*${$('dTipo').value} N.º ${$('dNum').value}*\nPara: ${$('cNombre').value}\nConcepto: ${$('iDesc').value}\n*Total:* ${fmt(total)} COP\n*Pago:* ${$('ePago').value}\n\nQuedo atento apenas realices la confirmación para entregar todo listo.`;
-      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
     });
 
     renderDoc();

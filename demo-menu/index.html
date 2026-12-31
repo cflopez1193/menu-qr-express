@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Brasa &amp; Café — Menú Digital &amp; Pedidos por WhatsApp</title>
   <meta name="description" content="Pide fácil desde tu celular y envía tu orden directo a WhatsApp sin filas ni comisiones." />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'none';" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1057,13 +1059,14 @@
     // Aplicar personalización rápida por parámetros de URL (ideal para demos en vivo)
     (function applyUrlParams() {
       const params = new URLSearchParams(window.location.search);
-      if (params.get("negocio")) CONFIG.nombreNegocio = params.get("negocio");
-      if (params.get("tagline")) CONFIG.tagline = params.get("tagline");
-      if (params.get("ciudad")) CONFIG.ciudad = params.get("ciudad");
-      if (params.get("wa")) CONFIG.whatsappNegocio = params.get("wa").replace(/\D/g, "");
-      if (params.get("ventas")) CONFIG.whatsappVentas = params.get("ventas").replace(/\D/g, "");
+      if (params.get("negocio")) CONFIG.nombreNegocio = params.get("negocio").trim().slice(0, 60);
+      if (params.get("tagline")) CONFIG.tagline = params.get("tagline").trim().slice(0, 90);
+      if (params.get("ciudad")) CONFIG.ciudad = params.get("ciudad").trim().slice(0, 50);
+      if (params.get("wa")) CONFIG.whatsappNegocio = params.get("wa").replace(/\D/g, "").slice(0, 15);
+      if (params.get("ventas")) CONFIG.whatsappVentas = params.get("ventas").replace(/\D/g, "").slice(0, 15);
       if (params.get("domicilio") && !isNaN(Number(params.get("domicilio")))) {
-        CONFIG.costoDomicilio = Number(params.get("domicilio"));
+        const d = Math.max(0, Math.min(500000, Number(params.get("domicilio"))));
+        CONFIG.costoDomicilio = d;
       }
     })();
 

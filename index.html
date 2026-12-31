@@ -6,6 +6,8 @@
   <title>Catálogo Digital Express — Soluciones en 24h</title>
   <meta name="description" content="Portafolio interactivo de 12 soluciones digitales express para negocios, eventos e independientes en Colombia." />
   <meta name="theme-color" content="#0F1115" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none';" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Catálogo Pro" />
@@ -629,7 +631,7 @@
         <h2>⚡ Demos en Vivo para Mostrar al Cliente</h2>
         <p>Abre cualquiera desde tu celular frente al cliente para que vea el resultado real en segundos.</p>
 
-        <a class="tool-row" href="./demo-menu/index.html" target="_blank">
+        <a class="tool-row" href="./demo-menu/index.html" target="_blank" rel="noopener noreferrer">
           <div>
             <strong>🍔 Demo 1: Menú / Catálogo QR + WhatsApp</strong>
             <span>Carrito interactivo, domicilio/recoger y mensaje automático</span>
@@ -664,7 +666,7 @@
           </div>
           <span>Ver →</span>
         </div>
-        <a class="tool-row" href="./cobro.html" target="_blank">
+        <a class="tool-row" href="./cobro.html" target="_blank" rel="noopener noreferrer">
           <div>
             <strong>📄 Demo 6: Cuentas de Cobro y Cotizaciones PDF</strong>
             <span>Art. 383 ET Colombia, firma con el dedo y envío a WhatsApp</span>
@@ -688,6 +690,7 @@
           <input id="cfgWa" placeholder="Ej: 573001234567" />
         </div>
         <button class="btn btn-brand" id="btnSaveCfg" style="width:100%; justify-content:center;">Guardar mi WhatsApp</button>
+        <button class="btn btn-demo" id="btnWipeLocal" style="width:100%; justify-content:center; margin-top:8px; color:#FCA5A5;">🔒 Borrar datos guardados en este celular</button>
         <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
           <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;">
             <strong>Tu enlace Modo Cliente</strong> (oculta tus herramientas internas y fija tu WhatsApp en cualquier celular):
@@ -1009,8 +1012,9 @@
 
     const CFG_KEY = 'catalogo_pro_cfg_v1';
     const urlParams = new URLSearchParams(window.location.search);
-    const urlWa = (urlParams.get('wa') || '').replace(/\D/g, '');
-    const urlMarca = (urlParams.get('marca') || '').trim();
+    const rawUrlWa = (urlParams.get('wa') || '').replace(/\D/g, '').slice(0, 15);
+    const urlWa = rawUrlWa.length >= 7 ? rawUrlWa : '';
+    const urlMarca = (urlParams.get('marca') || '').trim().slice(0, 45);
     const isClientMode = Boolean(urlWa);
 
     const cfg = JSON.parse(localStorage.getItem(CFG_KEY) || 'null') || {
@@ -1057,9 +1061,9 @@
     }
 
     function openWa(text) {
-      const num = String(cfg.wa || '').replace(/\D/g, '');
-      const base = num ? `https://wa.me/${num}` : 'https://wa.me/';
-      window.open(`${base}?text=${encodeURIComponent(text)}`, '_blank');
+      const num = String(cfg.wa || '').replace(/\D/g, '').slice(0, 15);
+      const base = num.length >= 7 ? `https://wa.me/${num}` : 'https://wa.me/';
+      window.open(`${base}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     }
 
     // Categories
@@ -1081,7 +1085,7 @@
       $('servicesList').innerHTML = rows.map(s => {
         const isPicked = picked.has(s.id);
         const demoBtn = s.demoUrl
-          ? `<a class="btn btn-demo" href="${s.demoUrl}" target="_blank">👀 Ver Demo</a>`
+          ? `<a class="btn btn-demo" href="${s.demoUrl}" target="_blank" rel="noopener noreferrer">👀 Ver Demo</a>`
           : `<button class="btn btn-demo" onclick="openDemo('${s.demoModal}')">👀 Ver Demo</button>`;
         return `
           <article class="svc-card ${isPicked ? 'selected' : ''}">
@@ -1317,11 +1321,23 @@
     syncClientShareBox();
 
     $('btnSaveCfg').addEventListener('click', () => {
-      cfg.name = $('cfgName').value.trim() || 'Catálogo Digital Express';
-      cfg.wa = $('cfgWa').value.trim().replace(/\D/g, '');
+      cfg.name = ($('cfgName').value.trim() || 'Catálogo Digital Express').slice(0, 45);
+      cfg.wa = $('cfgWa').value.trim().replace(/\D/g, '').slice(0, 15);
       localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
       syncClientShareBox();
       showToast('WhatsApp guardado y link de cliente actualizado');
+    });
+
+    $('btnWipeLocal').addEventListener('click', () => {
+      localStorage.removeItem(CFG_KEY);
+      localStorage.removeItem('licencia100k_ops_v1');
+      localStorage.removeItem('menu_qr_demo_cart_v1');
+      cfg.name = 'Catálogo Digital Express';
+      cfg.wa = '';
+      $('cfgName').value = cfg.name;
+      $('cfgWa').value = '';
+      syncClientShareBox();
+      showToast('Datos locales borrados del navegador');
     });
 
     $('btnCopyClientLink').addEventListener('click', async () => {
@@ -1331,7 +1347,7 @@
 
     $('btnSendClientLinkWa').addEventListener('click', () => {
       const link = getClientShareUrl();
-      window.open('https://wa.me/?text=' + encodeURIComponent(`Hola 👋 Te comparto nuestro *${cfg.name}* con 12 soluciones digitales y demos en vivo (entrega en 24h):\n${link}`), '_blank');
+      window.open('https://wa.me/?text=' + encodeURIComponent(`Hola 👋 Te comparto nuestro *${cfg.name}* con 12 soluciones digitales y demos en vivo (entrega en 24h):\n${link}`), '_blank', 'noopener,noreferrer');
     });
 
     // Formulario de calificación de lead
