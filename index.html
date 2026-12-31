@@ -571,6 +571,42 @@
 
       <div class="chips" id="catChips"></div>
       <div class="cards" id="servicesList"></div>
+
+      <!-- Formulario de captura y calificación de lead -->
+      <div class="panel-card" id="leadCard" style="margin-top:16px; border-color: rgba(255,90,54,0.45);">
+        <h2>📞 ¿Quieres que te llamemos o te enviemos demo?</h2>
+        <p>Déjanos 3 datos y validamos tu proyecto en minutos por llamada o WhatsApp.</p>
+        <div class="field">
+          <label>Tu nombre o negocio</label>
+          <input id="leadName" placeholder="Ej: Juan · Licorera La 80" />
+        </div>
+        <div class="field">
+          <label>Tu teléfono / WhatsApp</label>
+          <input id="leadPhone" type="tel" placeholder="Ej: 300 123 4567" />
+        </div>
+        <div class="field">
+          <label>Servicio y urgencia</label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <select id="leadSvc" style="width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;color:#FFF;padding:10px;font-family:inherit;font-size:13px;">
+              <option>Catálogo / Menú QR ($55k)</option>
+              <option>Invitación Digital ($45k)</option>
+              <option>Hoja de Vida ATS ($35k)</option>
+              <option>Tarjeta Digital QR ($45k)</option>
+              <option>Agenda Citas WA ($55k)</option>
+              <option>Pack 10 Fotos IA ($40k)</option>
+              <option>Google Maps + IG ($75k)</option>
+              <option>Cuenta de Cobro PDF ($20k)</option>
+              <option>Landing Express ($90k)</option>
+            </select>
+            <select id="leadUrg" style="width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;color:#FFF;padding:10px;font-family:inherit;font-size:13px;">
+              <option value="🔥 HOY MISMO">Urgencia: Hoy mismo</option>
+              <option value="⚡ Esta semana">Esta semana</option>
+              <option value="👀 Solo cotizando">Solo cotizando</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-wa" id="btnSendLead" style="width:100%; justify-content:center; padding:12px; font-size:13.5px;">📲 Enviar solicitud y pedir llamada</button>
+      </div>
     </section>
 
     <!-- TAB 2: DEMOS INTERACTIVAS -->
@@ -638,6 +674,16 @@
           <input id="cfgWa" placeholder="Ej: 573001234567" />
         </div>
         <button class="btn btn-brand" id="btnSaveCfg" style="width:100%; justify-content:center;">Guardar mi WhatsApp</button>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;">
+            <strong>Tu enlace Modo Cliente</strong> (oculta tus herramientas internas y fija tu WhatsApp en cualquier celular):
+          </div>
+          <div id="clientShareLink" style="word-break:break-all; font-size:12px; color:#4ADE80; margin-bottom:8px;"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-demo" id="btnCopyClientLink">Copiar link cliente</button>
+            <button class="btn btn-wa" id="btnSendClientLinkWa">Enviar a un cliente</button>
+          </div>
+        </div>
       </div>
 
       <div class="panel-card">
@@ -948,16 +994,45 @@
     ];
 
     const CFG_KEY = 'catalogo_pro_cfg_v1';
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlWa = (urlParams.get('wa') || '').replace(/\D/g, '');
+    const urlMarca = (urlParams.get('marca') || '').trim();
+    const isClientMode = Boolean(urlWa);
+
     const cfg = JSON.parse(localStorage.getItem(CFG_KEY) || 'null') || {
       name: 'Catálogo Digital Express',
       wa: ''
     };
+    if (urlWa) cfg.wa = urlWa;
+    if (urlMarca) cfg.name = urlMarca;
+
     const picked = new Set();
     let activeCat = 'Todos';
     let deferredPrompt = null;
 
     const $ = (id) => document.getElementById(id);
     const fmt = (n) => '$' + Number(n || 0).toLocaleString('es-CO');
+
+    function getClientShareUrl() {
+      const base = window.location.origin + window.location.pathname;
+      const waClean = String(cfg.wa || '').replace(/\D/g, '');
+      if (!waClean) return base;
+      const q = new URLSearchParams({ wa: waClean });
+      if (cfg.name && cfg.name !== 'Catálogo Digital Express') q.set('marca', cfg.name);
+      return `${base}?${q.toString()}`;
+    }
+
+    if (isClientMode) {
+      // Modo Cliente limpio: oculta pestaña interna de vendedor y actualiza encabezado si trae marca
+      const sellerBtn = document.querySelector('.nav-btn[data-tab="tools"]');
+      if (sellerBtn) sellerBtn.style.display = 'none';
+      const navInner = document.querySelector('.nav-inner');
+      if (navInner) navInner.style.gridTemplateColumns = 'repeat(3, 1fr)';
+      if (urlMarca) {
+        const h1 = document.querySelector('.hero h1');
+        if (h1) h1.textContent = urlMarca;
+      }
+    }
 
     function showToast(msg) {
       const t = $('toast');
@@ -1052,7 +1127,7 @@
       const s = SERVICES.find(x => x.id === id);
       if (!s) return;
       const bullets = s.bullets.map(b => `• ${b}`).join('\n');
-      const msg = `*${s.title}*\n${s.oneLiner}\n\n${bullets}\n\n💰 *Precio lanzamiento:* ${fmt(s.price)} COP (${s.delivery})\n👀 Ver catálogo y demos en vivo: ${window.location.href}\n\n¿Te muestro cómo quedaría para ti hoy mismo?`;
+      const msg = `*${s.title}*\n${s.oneLiner}\n\n${bullets}\n\n💰 *Precio lanzamiento:* ${fmt(s.price)} COP (${s.delivery})\n👀 Ver catálogo y demos en vivo: ${getClientShareUrl()}\n\n¿Te muestro cómo quedaría para ti hoy mismo?`;
       openWa(msg);
     };
 
@@ -1218,21 +1293,55 @@
     // Seller Settings
     $('cfgName').value = cfg.name;
     $('cfgWa').value = cfg.wa;
+    function syncClientShareBox() {
+      const link = getClientShareUrl();
+      $('clientShareLink').textContent = cfg.wa
+        ? link
+        : 'Guarda primero tu número de WhatsApp arriba para generar tu enlace personalizado.';
+      $('shareUrlBox').textContent = link;
+    }
+    syncClientShareBox();
+
     $('btnSaveCfg').addEventListener('click', () => {
       cfg.name = $('cfgName').value.trim() || 'Catálogo Digital Express';
-      cfg.wa = $('cfgWa').value.trim();
+      cfg.wa = $('cfgWa').value.trim().replace(/\D/g, '');
       localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-      showToast('WhatsApp de vendedor guardado');
+      syncClientShareBox();
+      showToast('WhatsApp guardado y link de cliente actualizado');
+    });
+
+    $('btnCopyClientLink').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(getClientShareUrl());
+      showToast('Link Modo Cliente copiado');
+    });
+
+    $('btnSendClientLinkWa').addEventListener('click', () => {
+      const link = getClientShareUrl();
+      window.open('https://wa.me/?text=' + encodeURIComponent(`Hola 👋 Te comparto nuestro *${cfg.name}* con 12 soluciones digitales y demos en vivo (entrega en 24h):\n${link}`), '_blank');
+    });
+
+    // Formulario de calificación de lead
+    $('btnSendLead').addEventListener('click', () => {
+      const nombre = $('leadName').value.trim();
+      const tel = $('leadPhone').value.trim();
+      const svc = $('leadSvc').value;
+      const urg = $('leadUrg').value;
+      if (!nombre || !tel) {
+        showToast('Escribe tu nombre y teléfono para contactarte');
+        return;
+      }
+      const msg = `*NUEVO CLIENTE POTENCIAL (${urg})*\n• *Nombre/Negocio:* ${nombre}\n• *Llamar / WA:* ${tel}\n• *Servicio:* ${svc}\n• *Origen:* ${cfg.name}`;
+      openWa(msg);
+      showToast('Solicitud lista en WhatsApp');
     });
 
     // Share & Install PWA
-    $('shareUrlBox').textContent = window.location.href;
     $('btnCopyAppLink').addEventListener('click', async () => {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(getClientShareUrl());
       showToast('Link copiado al portapapeles');
     });
     $('btnShareAppWa').addEventListener('click', () => {
-      openWa(`📲 Mi App de Catálogo Digital Express (12 servicios + demos en vivo):\n${window.location.href}`);
+      openWa(`📲 Mi App de Catálogo Digital Express (12 servicios + demos en vivo):\n${getClientShareUrl()}`);
     });
 
     window.addEventListener('beforeinstallprompt', (e) => {

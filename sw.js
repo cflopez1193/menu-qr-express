@@ -1,4 +1,4 @@
-const CACHE_NAME = 'catalogo-express-v1';
+const CACHE_NAME = 'catalogo-express-v2';
 const ASSETS = [
   './',
   './index.html',
