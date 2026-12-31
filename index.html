@@ -2,689 +2,1275 @@
 <html lang="es-CO">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Centro de Operaciones — Reto Licencia IA ($100.000 COP)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Catálogo Digital Express — Soluciones en 24h</title>
+  <meta name="description" content="Portafolio interactivo de 12 soluciones digitales express para negocios, eventos e independientes en Colombia." />
+  <meta name="theme-color" content="#0F1115" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Catálogo Pro" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0F1115;
-      --surface: #171A21;
-      --surface-2: #1F242E;
-      --border: #2B313F;
-      --ink: #F5F7FA;
+      --bg: #0D0F14;
+      --surface: #161A22;
+      --surface-2: #1E232E;
+      --border: #2A303E;
+      --ink: #F8FAFC;
       --muted: #98A2B3;
-      --accent: #FF5A36;
-      --accent-soft: rgba(255, 90, 54, 0.14);
+      --brand: #FF5A36;
+      --brand-soft: rgba(255, 90, 54, 0.15);
       --green: #22C55E;
       --green-soft: rgba(34, 197, 94, 0.14);
-      --yellow: #F59E0B;
-      --yellow-soft: rgba(245, 158, 11, 0.14);
-      --radius: 16px;
+      --blue: #38BDF8;
+      --amber: #F59E0B;
+      --radius: 18px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.45;
-      padding-bottom: 48px;
+      padding-bottom: calc(88px + var(--safe-bottom));
     }
-    .wrap {
-      max-width: 1120px;
+    .app-shell {
+      max-width: 580px;
       margin: 0 auto;
-      padding: 20px 18px;
+      padding: 14px 14px 20px;
     }
-    .topbar {
+
+    /* Install Banner */
+    .install-strip {
+      background: linear-gradient(90deg, #FF5A36 0%, #E11D48 100%);
+      color: #FFF;
+      border-radius: 14px;
+      padding: 10px 14px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      background: linear-gradient(135deg, #1B1F2A 0%, #241918 100%);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(255, 90, 54, 0.28);
     }
-    .brand h1 {
+    .install-strip strong { display: block; font-size: 13px; }
+    .install-strip span { font-size: 11.5px; opacity: 0.92; }
+    .install-strip button {
+      background: #FFF;
+      color: #111;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, #1B202C 0%, #261816 65%, #3B1A14 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      right: -50px;
+      top: -50px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 90, 54, 0.35), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ADE80;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
       margin: 0;
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 24px;
-      letter-spacing: -0.01em;
+      font-size: 25px;
+      line-height: 1.15;
     }
-    .brand p {
-      margin: 4px 0 0;
-      color: var(--muted);
+    .hero p {
+      margin: 7px 0 0;
       font-size: 13.5px;
+      color: #CBD5E1;
     }
-    .countdown-box {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 90, 54, 0.4);
+    .hero-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #F1F5F9;
+    }
+
+    /* Search & Filters */
+    .search-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 10px 16px;
-      text-align: right;
+      color: var(--ink);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 10px;
     }
-    .countdown-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #FF8C73;
+    .search-box:focus { border-color: var(--brand); }
+    .chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 12.5px;
       font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .countdown-time {
-      font-size: 22px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
+    .chip.active {
+      background: var(--brand);
+      border-color: var(--brand);
       color: #FFF;
     }
 
-    /* KPIs */
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-    }
-    .kpi-label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .kpi-val {
-      font-size: 24px;
-      font-weight: 800;
-      margin-top: 6px;
-    }
-    .kpi-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .progress-track {
-      height: 8px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 10px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--green));
-      width: 0%;
-      transition: width 0.35s ease;
-    }
-
-    /* Herramientas */
-    .section-title {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--muted);
-      font-weight: 700;
-      margin: 24px 0 12px;
-    }
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-    .tool-card {
+    /* Service Cards */
+    .cards {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 12px;
+    }
+    .svc-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      padding: 16px;
+      transition: border-color 0.15s ease;
     }
-    .tool-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
+    .svc-card.selected {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35);
     }
-    .tool-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
+    .svc-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .svc-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .svc-head-info { flex: 1; min-width: 0; }
+    .svc-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: var(--accent-soft);
+      background: var(--brand-soft);
       color: #FF8C73;
-      margin-bottom: 10px;
-      width: fit-content;
     }
-    .tool-tag.green { background: var(--green-soft); color: #4ADE80; }
-    .tool-card h3 { margin: 0 0 6px; font-size: 16px; }
-    .tool-card p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
-    .tool-cta {
+    .tag.green { background: var(--green-soft); color: #4ADE80; }
+    .tag.amber { background: rgba(245, 158, 11, 0.16); color: #FBBF24; }
+    .svc-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .svc-one-liner {
+      margin: 5px 0 0;
       font-size: 13px;
-      font-weight: 700;
-      color: #FFF;
+      color: #CBD5E1;
     }
-
-    /* Layout principal */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1.25fr;
-      gap: 18px;
-      margin-top: 22px;
-    }
-    @media (max-width: 860px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-    .panel h2 {
-      margin: 0 0 4px;
-      font-size: 17px;
-    }
-    .panel-sub {
-      margin: 0 0 16px;
-      font-size: 13px;
+    .svc-bullets {
+      margin: 11px 0 12px;
+      padding-left: 18px;
+      font-size: 12.5px;
       color: var(--muted);
     }
-    .field { margin-bottom: 12px; }
+    .svc-bullets li { margin-bottom: 4px; }
+    .svc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .price-wrap strong {
+      display: block;
+      font-size: 18px;
+      color: #FFF;
+    }
+    .price-wrap span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .svc-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .btn-demo {
+      background: var(--surface-2);
+      color: #FFF;
+      border: 1px solid var(--border);
+    }
+    .btn-wa { background: #1FAF55; color: #FFF; }
+    .btn-brand { background: var(--brand); color: #FFF; }
+    .btn-pick {
+      background: transparent;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      padding: 8px 10px;
+    }
+    .btn-pick.picked {
+      background: var(--green-soft);
+      border-style: solid;
+      border-color: var(--green);
+      color: #4ADE80;
+    }
+
+    /* Floating Combo Bar */
+    .combo-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(74px + var(--safe-bottom));
+      max-width: 556px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, #16A34A, #15803D);
+      color: #FFF;
+      border-radius: 15px;
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      z-index: 30;
+    }
+    .combo-bar.show { display: flex; }
+    .combo-bar button {
+      background: #FFF;
+      color: #064E3B;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Tools & Install Cards */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .panel-card h2 { margin: 0 0 6px; font-size: 16px; }
+    .panel-card p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .tool-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 9px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .tool-row strong { display: block; font-size: 14px; }
+    .tool-row span { font-size: 12px; color: var(--muted); }
+    .field { margin-bottom: 10px; }
     .field label {
       display: block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
-    .field input, .field select, .field textarea {
+    .field input {
       width: 100%;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      color: var(--ink);
+      color: #FFF;
       padding: 10px 12px;
       font-family: inherit;
-      font-size: 13.5px;
-      outline: none;
-    }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--accent);
-    }
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: none;
-      border-radius: 11px;
-      padding: 11px 15px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.15s ease;
-    }
-    .btn:hover { opacity: 0.92; }
-    .btn-wa { background: #1FAF55; color: #FFF; }
-    .btn-primary { background: var(--accent); color: #FFF; }
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--ink);
-      border: 1px solid var(--border);
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      font-size: 14px;
     }
 
-    /* Lista CRM */
-    .crm-list {
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(16, 19, 26, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 8px calc(8px + var(--safe-bottom));
+      z-index: 40;
+    }
+    .nav-inner {
+      max-width: 580px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 12px;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      max-height: 430px;
+      align-items: center;
+      gap: 3px;
+    }
+    .nav-btn .ico { font-size: 18px; line-height: 1; }
+    .nav-btn.active {
+      color: #FFF;
+      background: rgba(255, 90, 54, 0.16);
+    }
+
+    /* Interactive Demo Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      border-radius: 24px 24px 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: up 0.2s ease-out;
+    }
+    @keyframes up {
+      from { transform: translateY(28px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; }
+    .modal-close {
+      background: var(--surface-2);
+      color: #FFF;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .modal-body {
+      padding: 16px 18px 24px;
       overflow-y: auto;
     }
-    .crm-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+
+    /* Mini Demo Visuals inside Modal */
+    .demo-phone {
+      background: #FFF;
+      color: #18181B;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
     }
-    .crm-info strong { display: block; font-size: 14px; }
-    .crm-info span { font-size: 12px; color: var(--muted); }
-    .crm-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .crm-actions select {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 12px;
-      font-weight: 600;
-      font-family: inherit;
-    }
-    .mini-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .mini-btn.wa { border-color: #1FAF55; color: #4ADE80; }
-    .mini-btn.del { color: #F87171; }
-    .empty {
+    .demo-invite {
+      background: linear-gradient(160deg, #1E1B4B 0%, #4C1D95 55%, #BE185D 100%);
+      color: #FFF;
       text-align: center;
-      padding: 28px 16px;
-      color: var(--muted);
-      font-size: 13px;
-      border: 1px dashed var(--border);
+      border-radius: 20px;
+      padding: 24px 18px;
+    }
+    .demo-card-pro {
+      background: linear-gradient(145deg, #0F172A, #1E293B);
+      color: #FFF;
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      border: 1px solid #334155;
+    }
+    .demo-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF5A36, #F59E0B);
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    .demo-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .demo-box {
+      background: rgba(255, 255, 255, 0.1);
       border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
     }
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
       background: #22C55E;
-      color: #071A0E;
-      padding: 11px 16px;
-      border-radius: 12px;
+      color: #052E16;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
       font-weight: 800;
-      font-size: 13px;
       display: none;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
       z-index: 99;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <div class="brand">
-        <h1>Reto Licencia IA — Sprint 24 Horas</h1>
-        <p>Fábrica Express de Menús QR + Pedidos por WhatsApp · Meta: 2 ventas antes del 1 de Enero</p>
+  <div class="app-shell">
+    <!-- Barra de instalación rápida -->
+    <div class="install-strip" id="installStrip">
+      <div>
+        <strong>📲 Instálala en tu celular</strong>
+        <span>Funciona como app nativa, incluso sin internet</span>
       </div>
-      <div class="countdown-box">
-        <div class="countdown-label">Tiempo hasta el 1 de Enero</div>
-        <div class="countdown-time" id="countdown">--:--:--</div>
-      </div>
-    </header>
+      <button id="btnInstallTop">Descargar App</button>
+    </div>
 
-    <section class="kpis">
-      <div class="kpi">
-        <div class="kpi-label">Capital en Bolsillo</div>
-        <div class="kpi-val">$100.000</div>
-        <div class="kpi-sub">Gastado hoy: $0 COP</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Ventas Cerradas</div>
-        <div class="kpi-val" id="kpiIngresos" style="color: var(--green);">$0</div>
-        <div class="kpi-sub" id="kpiMetaTxt">Meta licencia: $80.000 COP (0%)</div>
-        <div class="progress-track"><div class="progress-fill" id="metaBar"></div></div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Prospectos Contactados</div>
-        <div class="kpi-val" id="kpiContactados">0 / 15</div>
-        <div class="kpi-sub">Objetivo sprint: 15 mensajes hoy</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Ticket Promedio</div>
-        <div class="kpi-val" id="kpiTicket">$55.000</div>
-        <div class="kpi-sub">2 ventas = $110.000 COP (¡Licencia paga!)</div>
+    <!-- TAB 1: CATÁLOGO DE 12 SERVICIOS -->
+    <section class="view active" id="view-catalogo">
+      <header class="hero">
+        <span class="hero-badge">⚡ Entrega en 24 horas · 0% comisiones</span>
+        <h1>Catálogo Digital Express</h1>
+        <p>Soluciones listas para negocios, eventos e independientes. Elige cualquiera, mira la demo en vivo y pídelo por WhatsApp.</p>
+        <div class="hero-stats">
+          <span class="stat-pill">📦 12 servicios listos</span>
+          <span class="stat-pill">💸 Desde $15.000 COP</span>
+          <span class="stat-pill">📱 100% móvil</span>
+        </div>
+      </header>
+
+      <input class="search-box" id="searchInput" placeholder="Buscar: menú, invitación, hoja de vida, fotos, QR..." />
+
+      <div class="chips" id="catChips"></div>
+      <div class="cards" id="servicesList"></div>
+    </section>
+
+    <!-- TAB 2: DEMOS INTERACTIVAS -->
+    <section class="view" id="view-demos">
+      <div class="panel-card">
+        <h2>⚡ Demos en Vivo para Mostrar al Cliente</h2>
+        <p>Abre cualquiera desde tu celular frente al cliente para que vea el resultado real en segundos.</p>
+
+        <a class="tool-row" href="./demo-menu/index.html" target="_blank">
+          <div>
+            <strong>🍔 Demo 1: Menú / Catálogo QR + WhatsApp</strong>
+            <span>Carrito interactivo, domicilio/recoger y mensaje automático</span>
+          </div>
+          <span>Abrir →</span>
+        </a>
+        <div class="tool-row" style="cursor:pointer;" onclick="openDemo('invitacion')">
+          <div>
+            <strong>🎉 Demo 2: Invitación Digital Interactiva</strong>
+            <span>Cuenta regresiva, mapa, regalos y botón confirmar por WhatsApp</span>
+          </div>
+          <span>Ver →</span>
+        </div>
+        <div class="tool-row" style="cursor:pointer;" onclick="openDemo('tarjeta')">
+          <div>
+            <strong>🪪 Demo 3: Tarjeta de Presentación Digital QR</strong>
+            <span>Perfil pro, botones de contacto directo, servicios y guardar contacto</span>
+          </div>
+          <span>Ver →</span>
+        </div>
+        <div class="tool-row" style="cursor:pointer;" onclick="openDemo('agenda')">
+          <div>
+            <strong>💈 Demo 4: Agenda Rápida de Citas por WhatsApp</strong>
+            <span>Ideal para barberías, uñas, spas, estética y consultorios</span>
+          </div>
+          <span>Ver →</span>
+        </div>
+        <div class="tool-row" style="cursor:pointer;" onclick="openDemo('finanzas')">
+          <div>
+            <strong>📊 Demo 5: App Finanzas y Metas 2027</strong>
+            <span>Calculadora interactiva 50/30/20 de sueldo y ahorro mensual</span>
+          </div>
+          <span>Ver →</span>
+        </div>
+        <a class="tool-row" href="./cobro.html" target="_blank">
+          <div>
+            <strong>📄 Demo 6: Cuentas de Cobro y Cotizaciones PDF</strong>
+            <span>Art. 383 ET Colombia, firma con el dedo y envío a WhatsApp</span>
+          </div>
+          <span>Abrir →</span>
+        </a>
       </div>
     </section>
 
-    <div class="section-title">Herramientas Listas para Producir y Cobrar</div>
-    <section class="tools-grid">
-      <a class="tool-card" href="./estudio.html">
-        <div>
-          <span class="tool-tag">PRODUCCIÓN EN 2 MIN</span>
-          <h3>Estudio de Menús QR</h3>
-          <p>Crea el menú de cualquier cliente (Licorera, Comida Rápida, Pizzería, Café, Barbería) sin tocar código y descarga su <code>index.html</code> listo para subir.</p>
-        </div>
-        <span class="tool-cta">Abrir Estudio →</span>
-      </a>
-      <a class="tool-card" href="./demo-menu/index.html" target="_blank">
-        <div>
-          <span class="tool-tag green">DEMO EN VIVO</span>
-          <h3>Menú Demo Móvil</h3>
-          <p>Prueba el menú interactivo con carrito y envío automático a WhatsApp. Personalizable con <code>?negocio=Nombre</code>.</p>
-        </div>
-        <span class="tool-cta">Ver Demo →</span>
-      </a>
-      <a class="tool-card" href="./cobro.html">
-        <div>
-          <span class="tool-tag green">CIERRE &amp; COBRO</span>
-          <h3>Cotizador y Cuenta de Cobro</h3>
-          <p>Genera cotizaciones y cuentas de cobro en PDF (Art. 383 ET Colombia) con firma digital, Nequi/Daviplata/Bre-B y envío a WhatsApp.</p>
-        </div>
-        <span class="tool-cta">Crear Cobro PDF →</span>
-      </a>
-      <a class="tool-card" href="./demo-menu/hablador-qr.html" target="_blank">
-        <div>
-          <span class="tool-tag">ENTREGABLE FÍSICO</span>
-          <h3>Generador de Hablador QR</h3>
-          <p>Pega la URL del cliente, elige color y tamaño (1 hablador o 4 stickers por hoja) e imprime o guarda el PDF en 10 segundos.</p>
-        </div>
-        <span class="tool-cta">Crear Hablador QR →</span>
-      </a>
-    </section>
-
-    <div class="main-grid">
-      <!-- Prospector Rápido -->
-      <section class="panel">
-        <h2>Disparador Rápido de Ventas (31 Dic)</h2>
-        <p class="panel-sub">Configura tu link demo una vez y dispara mensajes personalizados a negocios locales en 10 segundos.</p>
-
-        <div class="row-2">
-          <div class="field">
-            <label>Tu URL demo publicada (Netlify/GitHub)</label>
-            <input id="cfgUrl" placeholder="https://tu-menu.netlify.app" />
-          </div>
-          <div class="field">
-            <label>Meta mensual licencia (COP)</label>
-            <input id="cfgMeta" type="number" value="80000" step="5000" />
-          </div>
-        </div>
-
-        <hr style="border: none; border-top: 1px solid var(--border); margin: 14px 0;" />
-
-        <div class="row-2">
-          <div class="field">
-            <label>Nombre del negocio prospecto</label>
-            <input id="pNombre" placeholder="Ej: Licorera La 80 / Burger House" />
-          </div>
-          <div class="field">
-            <label>WhatsApp del negocio (con 57)</label>
-            <input id="pWa" placeholder="573001234567" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label>Enfoque del mensaje</label>
-            <select id="pPlantilla">
-              <option value="finano">🔥 Oferta 31 Dic (Licoreras / Comidas hoy)</option>
-              <option value="normal">🍔 Menú QR sin comisiones (Puerta fría)</option>
-              <option value="tibia">🙌 Conocido / Negocio del barrio</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Precio a ofertar (COP)</label>
-            <input id="pPrecio" type="number" value="55000" step="5000" />
-          </div>
-        </div>
-
+    <!-- TAB 3: MIS HERRAMIENTAS DE VENDEDOR -->
+    <section class="view" id="view-tools">
+      <div class="panel-card">
+        <h2>⚙️ Tu WhatsApp de Vendedor</h2>
+        <p>Guarda tu número aquí una vez: todos los botones del catálogo enviarán pedidos y consultas directo a tu WhatsApp.</p>
         <div class="field">
-          <label>Vista previa del mensaje listo</label>
-          <textarea id="pPreview" rows="5"></textarea>
+          <label>Tu nombre / marca</label>
+          <input id="cfgName" placeholder="Ej: Cristian · Soluciones Digitales" />
+        </div>
+        <div class="field">
+          <label>Tu WhatsApp (con 57, sin espacios)</label>
+          <input id="cfgWa" placeholder="Ej: 573001234567" />
+        </div>
+        <button class="btn btn-brand" id="btnSaveCfg" style="width:100%; justify-content:center;">Guardar mi WhatsApp</button>
+      </div>
+
+      <div class="panel-card">
+        <h2>🧰 Fábrica de Producción y Cobro</h2>
+        <p>Todo funciona directo desde el navegador de tu celular.</p>
+
+        <a class="tool-row" href="./estudio.html">
+          <div>
+            <strong>🏭 Estudio Generador de Menús QR (2 min)</strong>
+            <span>5 plantillas (Licorera, Burger, Pizza, Café, Barbería) + descarga HTML</span>
+          </div>
+          <span>Abrir →</span>
+        </a>
+        <a class="tool-row" href="./cobro.html">
+          <div>
+            <strong>💰 Cotizador y Cuenta de Cobro PDF</strong>
+            <span>Firma digital con el dedo + Nequi/Daviplata/Bre-B</span>
+          </div>
+          <span>Abrir →</span>
+        </a>
+        <a class="tool-row" href="./demo-menu/hablador-qr.html">
+          <div>
+            <strong>🏷️ Generador de Habladores y Stickers QR</strong>
+            <span>Listos para imprimir en 1 hablador o 4 stickers por hoja</span>
+          </div>
+          <span>Abrir →</span>
+        </a>
+        <a class="tool-row" href="./panel.html">
+          <div>
+            <strong>🎯 Panel Sprint 24h (CRM + Disparador Masivo)</strong>
+            <span>Cuenta regresiva, seguimiento de ventas y mensajes listos</span>
+          </div>
+          <span>Abrir →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- TAB 4: INSTALAR / DESCARGAR APP -->
+    <section class="view" id="view-instalar">
+      <div class="panel-card">
+        <h2>📲 Descargar e Instalar esta App en tu Celular</h2>
+        <p>Esta es una <strong>App Web Instalable (PWA)</strong>: pesa menos de 1 MB, no necesita tienda de apps, se abre a pantalla completa y funciona incluso sin señal para mostrar tu catálogo en persona.</p>
+
+        <button class="btn btn-brand" id="btnInstallMain" style="width:100%; justify-content:center; padding:13px; font-size:14px; margin-bottom:14px;">
+          ⬇️ Instalar App ahora en este celular
+        </button>
+
+        <div class="tool-row" style="display:block;">
+          <strong style="margin-bottom:4px;">🤖 En Android (Chrome):</strong>
+          <span>1. Toca el botón naranja de arriba (o los 3 puntos <strong>⋮</strong> arriba a la derecha).<br/>2. Elige <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.<br/>3. Listo: aparecerá el ícono <strong>Catálogo Pro</strong> junto a tus demás apps.</span>
         </div>
 
-        <div class="btn-row">
-          <button class="btn btn-wa" id="btnEnviarWa">Enviar por WhatsApp y Guardar</button>
-          <button class="btn btn-ghost" id="btnCopiarMsg">Copiar mensaje</button>
-          <button class="btn btn-primary" id="btnSoloGuardar">Guardar en lista</button>
+        <div class="tool-row" style="display:block;">
+          <strong style="margin-bottom:4px;">🍎 En iPhone (Safari):</strong>
+          <span>1. Toca el botón <strong>Compartir (□↑)</strong> en la parte inferior.<br/>2. Selecciona <strong>"Agregar a pantalla de inicio"</strong>.<br/>3. Toca <strong>Agregar</strong> y ábrela como app nativa.</span>
         </div>
-      </section>
 
-      <!-- Mini CRM -->
-      <section class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:4px;">
-          <h2 style="margin:0;">Seguimiento de Prospectos y Ventas</h2>
-          <button class="mini-btn" id="btnExportMd" title="Copia tabla para contabilidad.md">Copiar resumen MD</button>
+        <div class="tool-row" style="display:block;">
+          <strong style="margin-bottom:6px;">🔗 Enlace permanente para compartir o descargar:</strong>
+          <div style="word-break:break-all; font-size:12.5px; color:#4ADE80; margin-bottom:8px;" id="shareUrlBox"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-demo" id="btnCopyAppLink">Copiar link</button>
+            <button class="btn btn-wa" id="btnShareAppWa">Enviarme el link por WhatsApp</button>
+          </div>
         </div>
-        <p class="panel-sub">Cambia el estado a <strong>VENDIDO</strong> cuando recibas el pago para actualizar la meta en vivo.</p>
+      </div>
+    </section>
+  </div>
 
-        <div class="crm-list" id="crmList"></div>
-      </section>
+  <!-- Barra flotante de combo -->
+  <div class="combo-bar" id="comboBar">
+    <div>
+      <strong id="comboCount">0 servicios seleccionados</strong><br />
+      <span style="font-size:12px; opacity:.9;" id="comboTotal">$0 COP</span>
+    </div>
+    <button id="btnSendCombo">Cotizar combo por WA →</button>
+  </div>
+
+  <!-- Navegación inferior tipo App Nativa -->
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="catalogo"><span class="ico">🛍️</span><span>Catálogo</span></button>
+      <button class="nav-btn" data-tab="demos"><span class="ico">⚡</span><span>Demos</span></button>
+      <button class="nav-btn" data-tab="tools"><span class="ico">🧰</span><span>Vendedor</span></button>
+      <button class="nav-btn" data-tab="instalar"><span class="ico">📲</span><span>Instalar</span></button>
+    </div>
+  </nav>
+
+  <!-- Modal de Demo Interactiva -->
+  <div class="modal-overlay" id="demoModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="modalTitle">Demo en Vivo</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
   <div class="toast" id="toast">Listo</div>
 
   <script>
-    const STORE_KEY = 'licencia100k_ops_v1';
-    const state = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
-      demoUrl: 'https://cflopez1193.github.io/menu-qr-express/demo-menu',
-      metaMensual: 80000,
-      prospects: []
+    const SERVICES = [
+      {
+        id: 'catalogo-wa',
+        cat: 'Negocios & Ventas',
+        icon: '🛍️',
+        badge: 'Más vendido',
+        badgeType: 'green',
+        title: 'Catálogo Express para WhatsApp',
+        oneLiner: 'Tu catálogo móvil con QR donde el cliente elige y el pedido llega sumado a tu WhatsApp.',
+        bullets: [
+          '0% comisiones por pedido (no regalas el 30% a apps).',
+          'Sirve para ropa, maquillaje, tenis, pet shops, comidas o licoreras.',
+          'Incluye enlace para bio de Instagram + QR listo para imprimir.'
+        ],
+        price: 55000,
+        delivery: 'Entrega hoy / 24h · Pago único',
+        demoUrl: './demo-menu/index.html'
+      },
+      {
+        id: 'menu-qr',
+        cat: 'Negocios & Ventas',
+        icon: '🍔',
+        badge: 'Caja rápida',
+        badgeType: '',
+        title: 'Menú Digital QR (Restaurantes y Licoreras)',
+        oneLiner: 'Menú interactivo para mesas y domicilios con carrito y comanda automática a WhatsApp.',
+        bullets: [
+          'El cliente escanea el QR, arma su orden y escoge Nequi/Daviplata/Efectivo.',
+          'Elimina fotos borrosas, PDFs pesados y errores al tomar pedidos.',
+          'Sin mensualidades obligatorias ni costo de servidor.'
+        ],
+        price: 55000,
+        delivery: 'Entrega hoy / 24h · Pago único',
+        demoUrl: './demo-menu/index.html'
+      },
+      {
+        id: 'invitacion',
+        cat: 'Eventos & Personal',
+        icon: '🎉',
+        badge: 'Alta demanda',
+        badgeType: 'amber',
+        title: 'Invitación Digital Interactiva',
+        oneLiner: 'Tarjeta web animada con cuenta regresiva, mapa en Google Maps y confirmación por WhatsApp.',
+        bullets: [
+          'Ideal para cumpleaños, 15 años, bodas, baby showers y grados.',
+          'Botón directo para llegar con Waze/Maps y lista de regalos/lluvia de sobres.',
+          'Se comparte sin límite a todos los invitados por WhatsApp.'
+        ],
+        price: 45000,
+        delivery: 'Entrega en 12–24h · Pago único',
+        demoModal: 'invitacion'
+      },
+      {
+        id: 'cv-ats',
+        cat: 'Eventos & Personal',
+        icon: '💼',
+        badge: 'Boom Enero',
+        badgeType: 'green',
+        title: 'Hoja de Vida Ganadora (ATS) + LinkedIn',
+        oneLiner: 'Rediseño profesional de hoja de vida en PDF moderno optimizado para pasar filtros de empresas.',
+        bullets: [
+          'Diseño limpio de alto impacto + redacción profesional de logros.',
+          'Incluye texto listo para perfil de LinkedIn y mensaje para reclutadores.',
+          'Recibes versión PDF lista para enviar y versión editable.'
+        ],
+        price: 35000,
+        delivery: 'Entrega el mismo día',
+        demoModal: 'cv'
+      },
+      {
+        id: 'tarjeta-qr',
+        cat: 'Eventos & Personal',
+        icon: '🪪',
+        badge: 'Profesionales',
+        badgeType: '',
+        title: 'Tarjeta de Presentación Digital con QR',
+        oneLiner: 'Página personal elegante con tus servicios, redes, ubicación y botón para guardar tu contacto.',
+        bullets: [
+          'Perfecta para abogados, odontólogos, entrenadores, asesores e independientes.',
+          'Tu cliente escanea el QR en tu celular o tarjeta y te guarda en 1 toque.',
+          'No vuelves a botar plata reimprimiendo tarjetas si cambias de número.'
+        ],
+        price: 45000,
+        delivery: 'Entrega en 24h · Pago único',
+        demoModal: 'tarjeta'
+      },
+      {
+        id: 'agenda-wa',
+        cat: 'Negocios & Ventas',
+        icon: '💈',
+        badge: 'Servicios',
+        badgeType: '',
+        title: 'Catálogo + Agenda de Citas por WhatsApp',
+        oneLiner: 'Muestra tus servicios con precios y recibe solicitudes de cita organizadas por día y hora.',
+        bullets: [
+          'Ideal para barberías, salones de uñas, pestañas, spas y consultorios.',
+          'El cliente escoge servicio, día y franja horaria antes de escribirte.',
+          'Reduce preguntas repetitivas y sube la conversión desde Instagram.'
+        ],
+        price: 55000,
+        delivery: 'Entrega en 24h · Pago único',
+        demoModal: 'agenda'
+      },
+      {
+        id: 'fotos-ia',
+        cat: 'Imagen & Redes',
+        icon: '📸',
+        badge: 'Sin fotógrafo',
+        badgeType: 'amber',
+        title: 'Pack 10 Fotos de Estudio con IA',
+        oneLiner: 'Transformamos tus fotos caseras de celular en imágenes de catálogo con iluminación profesional.',
+        bullets: [
+          'Ideal para hamburguesas, postres, ropa, tenis, perfumes y accesorios.',
+          'Listas en formato cuadrado y vertical para Instagram, WhatsApp y catálogo.',
+          'Ahorras cientos de miles frente a una sesión fotográfica tradicional.'
+        ],
+        price: 40000,
+        delivery: 'Entrega en 24h · Pack x10',
+        demoModal: 'fotos'
+      },
+      {
+        id: 'maps-ig',
+        cat: 'Imagen & Redes',
+        icon: '📍',
+        badge: 'Negocios locales',
+        badgeType: '',
+        title: 'Rescate Google Maps + Bio Instagram + 5 Diseños',
+        oneLiner: 'Dejamos tu negocio visible en búsquedas locales de Google y con un Instagram listo para vender.',
+        bullets: [
+          'Optimización de ficha en Google Maps (categorías, horarios, descripción y link).',
+          'Bio vendedora + historias destacadas + enlace directo a WhatsApp.',
+          '5 plantillas de posts/historias editables para publicar esta semana.'
+        ],
+        price: 75000,
+        delivery: 'Entrega en 24–48h',
+        demoModal: 'maps'
+      },
+      {
+        id: 'cobro-pdf',
+        cat: 'Herramientas Pro',
+        icon: '📄',
+        badge: 'Listo ya',
+        badgeType: 'green',
+        title: 'App Personalizada de Cuentas de Cobro PDF',
+        oneLiner: 'Tu propia herramienta web con tu nombre y pago (Nequi/Bre-B) para cobrar en 10 segundos.',
+        bullets: [
+          'Genera Cuentas de Cobro (Art. 383 ET Colombia) y Cotizaciones en PDF.',
+          'Incluye firma digital dibujada con el dedo desde el celular.',
+          'Se entrega personalizada con tus datos precargados y envío a WhatsApp.'
+        ],
+        price: 20000,
+        delivery: 'Entrega inmediata · Pago único',
+        demoUrl: './cobro.html'
+      },
+      {
+        id: 'finanzas-2027',
+        cat: 'Herramientas Pro',
+        icon: '📊',
+        badge: 'Año Nuevo',
+        badgeType: 'amber',
+        title: 'App / Plantilla Finanzas y Metas 2027',
+        oneLiner: 'Sistema práctico desde el celular para organizar ingresos, deudas y meta de ahorro mensual.',
+        bullets: [
+          'Calcula automáticamente regla 50/30/20 y avance de metas en COP.',
+          'Sin suscripciones ni hojas complicadas: funciona directo en tu celular.',
+          'Ideal para arrancar enero con control real del bolsillo.'
+        ],
+        price: 15000,
+        delivery: 'Acceso inmediato · Pago único',
+        demoModal: 'finanzas'
+      },
+      {
+        id: 'landing-express',
+        cat: 'Negocios & Ventas',
+        icon: '🚀',
+        badge: 'Ticket alto',
+        badgeType: '',
+        title: 'Landing Page Express para Captar Clientes',
+        oneLiner: 'Página web profesional de una sola pantalla diseñada para convertir visitas en mensajes de WhatsApp.',
+        bullets: [
+          'Perfecta para anuncios de Instagram/Facebook, cursos, servicios o inmuebles.',
+          'Carga ultrarrápida en celular + botón flotante de WhatsApp.',
+          'Alojamiento gratuito incluido (sin pagos mensuales de hosting).'
+        ],
+        price: 90000,
+        delivery: 'Entrega en 24–48h · Pago único',
+        demoModal: 'landing'
+      },
+      {
+        id: 'kit-qr',
+        cat: 'Imagen & Redes',
+        icon: '🏷️',
+        badge: 'Complemento',
+        badgeType: '',
+        title: 'Kit de Habladores y Stickers QR Imprimibles',
+        oneLiner: 'Diseños listos en PDF de alta calidad con tu QR hacia WhatsApp, Instagram, Wi-Fi o Catálogo.',
+        bullets: [
+          'Incluye formato hablador de mesa + planilla de stickers para bolsas y mostrador.',
+          'Personalizado con los colores y el llamado a la acción de tu marca.',
+          'Listo para llevar a cualquier papelería o imprimir en casa.'
+        ],
+        price: 25000,
+        delivery: 'Entrega el mismo día',
+        demoUrl: './demo-menu/hablador-qr.html'
+      }
+    ];
+
+    const CFG_KEY = 'catalogo_pro_cfg_v1';
+    const cfg = JSON.parse(localStorage.getItem(CFG_KEY) || 'null') || {
+      name: 'Catálogo Digital Express',
+      wa: ''
     };
+    const picked = new Set();
+    let activeCat = 'Todos';
+    let deferredPrompt = null;
 
     const $ = (id) => document.getElementById(id);
-    const fmtCOP = (n) => '$' + Number(n || 0).toLocaleString('es-CO');
-
-    function save() {
-      localStorage.setItem(STORE_KEY, JSON.stringify(state));
-      renderKPIs();
-      renderCRM();
-    }
+    const fmt = (n) => '$' + Number(n || 0).toLocaleString('es-CO');
 
     function showToast(msg) {
       const t = $('toast');
       t.textContent = msg;
       t.classList.add('show');
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    // Cuenta regresiva al 1 de Enero del año siguiente al actual
-    function updateCountdown() {
-      const now = new Date();
-      const targetYear = (now.getMonth() === 11) ? now.getFullYear() + 1 : now.getFullYear();
-      const target = new Date(targetYear, 0, 1, 0, 0, 0);
-      const diff = target - now;
-      if (diff <= 0) {
-        $('countdown').textContent = '00:00:00';
-        return;
-      }
-      const h = Math.floor(diff / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      $('countdown').textContent =
-        String(h).padStart(2, '0') + ':' +
-        String(m).padStart(2, '0') + ':' +
-        String(s).padStart(2, '0');
-    }
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
-
-    function buildDemoLink(nombre) {
-      const base = ($('cfgUrl').value || state.demoUrl || '').trim().replace(/\/$/, '');
-      if (!base) return '[TU_LINK_DEMO]';
-      const cleanName = (nombre || 'Tu Negocio').trim();
-      return `${base}/?negocio=${encodeURIComponent(cleanName)}`;
+    function openWa(text) {
+      const num = String(cfg.wa || '').replace(/\D/g, '');
+      const base = num ? `https://wa.me/${num}` : 'https://wa.me/';
+      window.open(`${base}?text=${encodeURIComponent(text)}`, '_blank');
     }
 
-    function buildMessage() {
-      const nombre = ($('pNombre').value || '[Nombre del negocio]').trim();
-      const precio = fmtCOP($('pPrecio').value || 55000);
-      const tpl = $('pPlantilla').value;
-      const link = buildDemoLink(nombre);
-
-      if (tpl === 'finano') {
-        return `¡Hola! 👋 Sé que hoy 31 de diciembre están a tope con pedidos. Les armé esta demo rápida de un *menú digital con QR* para *${nombre}*: el cliente escoge los productos desde el celular y el pedido les llega ya sumado y organizado al WhatsApp, sin pagar comisiones.\n\nMira cómo se ve con el nombre de ustedes: ${link}\n\nPor cierre de año se los dejo montado hoy mismo con sus productos y QR listo para imprimir en *${precio} pago único* (cero mensualidades). ¿Lo miran 15 seg y me cuentan?`;
-      }
-      if (tpl === 'tibia') {
-        return `¡Hola! ¿Cómo van? 🙌 Estoy arrancando un proyecto para ayudar a negocios locales a recibir pedidos súper organizados por WhatsApp sin mandar 5 fotos del menú ni pagar comisiones.\n\nMira cómo queda para *${nombre}* (toma 15 seg): ${link}\n\nEstoy cerrando los primeros 3 cupos a precio de lanzamiento (*${precio} pago único*, incluye diseño QR para imprimir). ¿Les sirve para los pedidos de esta semana?`;
-      }
-      return `Hola, ¿cómo van? 👋 Vi el menú de *${nombre}* y se ve buenísimo. Les quería mostrar cómo pasar su menú de fotos/PDF a un *menú digital con QR* donde el cliente elige y el pedido llega armado y con el total exacto a su WhatsApp, sin comisiones.\n\nDemo rápida con su nombre: ${link}\n\nSe los entrego listo en menos de 24h con sus productos por *${precio} pago único*. ¿Qué tal les parece?`;
+    // Categories
+    const cats = ['Todos', ...new Set(SERVICES.map(s => s.cat))];
+    function renderChips() {
+      $('catChips').innerHTML = cats.map(c =>
+        `<button class="chip ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+      ).join('');
     }
+    window.setCat = (c) => { activeCat = c; renderChips(); renderServices(); };
 
-    function syncPreview() {
-      $('pPreview').value = buildMessage();
-    }
+    function renderServices() {
+      const q = $('searchInput').value.toLowerCase().trim();
+      const rows = SERVICES.filter(s =>
+        (activeCat === 'Todos' || s.cat === activeCat) &&
+        (!q || (s.title + ' ' + s.oneLiner + ' ' + s.bullets.join(' ') + ' ' + s.cat).toLowerCase().includes(q))
+      );
 
-    function renderKPIs() {
-      const sold = state.prospects.filter(p => p.status === 'vendido');
-      const totalIngresos = sold.reduce((acc, p) => acc + Number(p.precio || 0), 0);
-      const meta = Number(state.metaMensual || 80000);
-      const pct = Math.min(100, Math.round((totalIngresos / meta) * 100));
-      const contactados = state.prospects.filter(p => p.status !== 'pendiente').length;
-
-      $('kpiIngresos').textContent = fmtCOP(totalIngresos);
-      $('kpiMetaTxt').textContent = `Meta licencia: ${fmtCOP(meta)} COP (${pct}%)`;
-      $('metaBar').style.width = pct + '%';
-      $('kpiContactados').textContent = `${contactados} / 15`;
-      if (sold.length > 0) {
-        $('kpiTicket').textContent = fmtCOP(Math.round(totalIngresos / sold.length));
-      }
-    }
-
-    function renderCRM() {
-      const list = $('crmList');
-      if (!state.prospects.length) {
-        list.innerHTML = `<div class="empty">Aún no hay prospectos cargados.<br/>Agrega el primero a la izquierda y dispara tu primer mensaje ahora mismo.</div>`;
-        return;
-      }
-      list.innerHTML = state.prospects.map((p, idx) => {
-        const waClean = (p.wa || '').replace(/\D/g, '');
-        const waHref = waClean
-          ? `https://wa.me/${waClean}?text=${encodeURIComponent(p.msg || '')}`
-          : `https://wa.me/?text=${encodeURIComponent(p.msg || '')}`;
+      $('servicesList').innerHTML = rows.map(s => {
+        const isPicked = picked.has(s.id);
+        const demoBtn = s.demoUrl
+          ? `<a class="btn btn-demo" href="${s.demoUrl}" target="_blank">👀 Ver Demo</a>`
+          : `<button class="btn btn-demo" onclick="openDemo('${s.demoModal}')">👀 Ver Demo</button>`;
         return `
-          <div class="crm-item">
-            <div class="crm-info">
-              <strong>${escapeHtml(p.nombre)} · ${fmtCOP(p.precio)}</strong>
-              <span>${escapeHtml(p.wa || 'Sin WhatsApp')} · ${p.fecha}</span>
+          <article class="svc-card ${isPicked ? 'selected' : ''}">
+            <div class="svc-head">
+              <div class="svc-icon">${s.icon}</div>
+              <div class="svc-head-info">
+                <div class="svc-badges">
+                  <span class="tag ${s.badgeType}">${s.badge}</span>
+                  <span class="tag" style="background:rgba(255,255,255,0.07);color:#CBD5E1;">${s.cat}</span>
+                </div>
+                <h2 class="svc-title">${s.title}</h2>
+                <p class="svc-one-liner">${s.oneLiner}</p>
+              </div>
             </div>
-            <div class="crm-actions">
-              <select onchange="updateStatus(${idx}, this.value)">
-                <option value="pendiente" ${p.status === 'pendiente' ? 'selected' : ''}>⏳ Pendiente</option>
-                <option value="contactado" ${p.status === 'contactado' ? 'selected' : ''}>📨 Contactado</option>
-                <option value="interesado" ${p.status === 'interesado' ? 'selected' : ''}>🔥 Interesado</option>
-                <option value="vendido" ${p.status === 'vendido' ? 'selected' : ''}>💰 VENDIDO</option>
-                <option value="descartado" ${p.status === 'descartado' ? 'selected' : ''}>❌ No ahora</option>
-              </select>
-              <a class="mini-btn wa" href="${waHref}" target="_blank" rel="noopener">WA</a>
-              <button class="mini-btn del" onclick="removeProspect(${idx})">✕</button>
+            <ul class="svc-bullets">
+              ${s.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+            <div class="svc-footer">
+              <div class="price-wrap">
+                <strong>${fmt(s.price)} COP</strong>
+                <span>${s.delivery}</span>
+              </div>
+              <div class="svc-actions">
+                <button class="btn btn-pick ${isPicked ? 'picked' : ''}" onclick="togglePick('${s.id}')">${isPicked ? '✓ En combo' : '+ Combo'}</button>
+                ${demoBtn}
+                <button class="btn btn-wa" onclick="shareService('${s.id}')">📲 WhatsApp</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('') || `<div class="panel-card" style="text-align:center;">No encontré servicios con esa búsqueda.</div>`;
+    }
+
+    window.togglePick = (id) => {
+      if (picked.has(id)) picked.delete(id); else picked.add(id);
+      renderServices();
+      renderComboBar();
+    };
+
+    function renderComboBar() {
+      const items = SERVICES.filter(s => picked.has(s.id));
+      const total = items.reduce((a, b) => a + b.price, 0);
+      $('comboBar').classList.toggle('show', items.length > 0);
+      $('comboCount').textContent = `${items.length} ${items.length === 1 ? 'servicio elegido' : 'servicios en combo'}`;
+      $('comboTotal').textContent = `Total estimado: ${fmt(total)} COP`;
+    }
+
+    $('btnSendCombo').addEventListener('click', () => {
+      const items = SERVICES.filter(s => picked.has(s.id));
+      const total = items.reduce((a, b) => a + b.price, 0);
+      const lines = items.map(s => `• *${s.title}* — ${fmt(s.price)} COP`).join('\n');
+      const msg = `Hola 👋 Mira esta propuesta del *Catálogo Digital Express*:\n\n${lines}\n\n*Total estimado:* ${fmt(total)} COP\nVer demos en vivo: ${window.location.href}\n\n¿Arrancamos hoy mismo?`;
+      openWa(msg);
+    });
+
+    window.shareService = (id) => {
+      const s = SERVICES.find(x => x.id === id);
+      if (!s) return;
+      const bullets = s.bullets.map(b => `• ${b}`).join('\n');
+      const msg = `*${s.title}*\n${s.oneLiner}\n\n${bullets}\n\n💰 *Precio lanzamiento:* ${fmt(s.price)} COP (${s.delivery})\n👀 Ver catálogo y demos en vivo: ${window.location.href}\n\n¿Te muestro cómo quedaría para ti hoy mismo?`;
+      openWa(msg);
+    };
+
+    // Interactive Demos inside Modal
+    window.openDemo = (key) => {
+      const titles = {
+        invitacion: '🎉 Demo: Invitación Digital Interactiva',
+        tarjeta: '🪪 Demo: Tarjeta de Presentación Digital',
+        cv: '💼 Demo: Hoja de Vida Formato ATS',
+        agenda: '💈 Demo: Agenda de Citas por WhatsApp',
+        fotos: '📸 Demo: Pack Fotos de Estudio con IA',
+        maps: '📍 Demo: Rescate Google Maps + Instagram',
+        finanzas: '📊 Demo: Calculadora Finanzas 2027',
+        landing: '🚀 Demo: Landing Page Express'
+      };
+      $('modalTitle').textContent = titles[key] || 'Demo en Vivo';
+
+      if (key === 'invitacion') {
+        $('modalBody').innerHTML = `
+          <div class="demo-invite">
+            <div style="font-size:12px; letter-spacing:0.15em; text-transform:uppercase; opacity:.85;">¡Estás invitado!</div>
+            <h2 style="font-family:'Fraunces',serif; font-size:28px; margin:8px 0 4px;">Mis 15 Años · Sofía</h2>
+            <p style="margin:0; opacity:.9; font-size:13.5px;">Sábado 24 de Enero · 7:00 p.m.</p>
+            <div class="demo-grid-2">
+              <div class="demo-box"><strong>⏳ Faltan</strong><br/>24 días · 14 hrs</div>
+              <div class="demo-box"><strong>📍 Lugar</strong><br/>Salón Jardín Real</div>
+              <div class="demo-box"><strong>👗 Vestuario</strong><br/>Formal elegante</div>
+              <div class="demo-box"><strong>✉️ Obsequio</strong><br/>Lluvia de sobres</div>
+            </div>
+            <div style="margin-top:16px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-wa" onclick="openWa('¡Hola! Confirmo mi asistencia a los 15 años de Sofía 🎉 (2 personas).')">✓ Confirmar por WhatsApp</button>
             </div>
           </div>
+          <button class="btn btn-brand" style="width:100%; justify-content:center;" onclick="shareService('invitacion')">📲 Ofrecer este servicio ($45.000 COP)</button>
         `;
-      }).join('');
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    }
-
-    window.updateStatus = function(idx, status) {
-      state.prospects[idx].status = status;
-      save();
-      if (status === 'vendido') showToast('¡Venta registrada! Revisa la barra de meta.');
-    };
-
-    window.removeProspect = function(idx) {
-      state.prospects.splice(idx, 1);
-      save();
-    };
-
-    function addProspect(status) {
-      const nombre = $('pNombre').value.trim();
-      if (!nombre) {
-        showToast('Escribe el nombre del negocio primero');
-        $('pNombre').focus();
-        return null;
+      } else if (key === 'tarjeta') {
+        $('modalBody').innerHTML = `
+          <div class="demo-card-pro">
+            <div class="demo-avatar">⚖️</div>
+            <h2 style="margin:0; font-size:20px;">Dra. Camila Rojas</h2>
+            <p style="margin:4px 0 12px; font-size:13px; color:#94A3B8;">Odontología Estética &amp; Diseño de Sonrisa · Bogotá</p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button class="btn btn-wa" style="justify-content:center;" onclick="openWa('Hola Dra. Camila, vi su tarjeta digital y quiero agendar valoración.')">💬 Agendar Valoración por WhatsApp</button>
+              <button class="btn btn-demo" style="justify-content:center;" onclick="showToast('Contacto .VCF listo para guardar en el celular')">📇 Guardar Contacto en Celular</button>
+              <div class="demo-grid-2">
+                <div class="demo-box">📍 Chicó Norte</div>
+                <div class="demo-box">🕒 Lun–Sáb 8–6</div>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-brand" style="width:100%; justify-content:center; margin-top:12px;" onclick="shareService('tarjeta-qr')">📲 Ofrecer Tarjeta Digital ($45.000 COP)</button>
+        `;
+      } else if (key === 'agenda') {
+        $('modalBody').innerHTML = `
+          <div class="demo-phone">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+              <div style="font-size:28px;">💈</div>
+              <div><strong style="font-size:16px;">Barber Club Urbano</strong><br/><span style="font-size:12px; color:#64748B;">Reserva tu turno en 10 segundos</span></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+              <label style="font-size:12px; font-weight:700;">1. Elige servicio</label>
+              <select id="agSvc" style="padding:10px; border-radius:10px; border:1px solid #CBD5E1; font-family:inherit;">
+                <option>Corte Fade + Peinado ($25.000)</option>
+                <option>Combo Corte + Barba + Toalla ($38.000)</option>
+                <option>Perfilado de Barba ($15.000)</option>
+              </select>
+              <label style="font-size:12px; font-weight:700;">2. Día y hora deseada</label>
+              <input id="agHora" value="Hoy · 4:30 p.m." style="padding:10px; border-radius:10px; border:1px solid #CBD5E1; font-family:inherit;" />
+            </div>
+            <button class="btn btn-wa" style="width:100%; justify-content:center;" onclick="openWa('Hola! Quiero agendar: ' + document.getElementById('agSvc').value + ' para ' + document.getElementById('agHora').value)">📲 Reservar Turno por WhatsApp</button>
+          </div>
+          <button class="btn btn-brand" style="width:100%; justify-content:center;" onclick="shareService('agenda-wa')">📲 Ofrecer Agenda por WhatsApp ($55.000 COP)</button>
+        `;
+      } else if (key === 'finanzas') {
+        $('modalBody').innerHTML = `
+          <div class="demo-phone">
+            <h3 style="margin:0 0 8px;">📊 Calculadora Regla 50 / 30 / 20 (COP)</h3>
+            <label style="font-size:12px; font-weight:700; color:#475569;">Ingreso mensual en pesos:</label>
+            <input id="finIn" type="number" value="2000000" step="100000" oninput="calcFin()" style="width:100%; padding:10px; border-radius:10px; border:1.5px solid #CBD5E1; font-size:16px; font-weight:700; margin:6px 0 12px;" />
+            <div id="finOut" style="display:grid; gap:8px;"></div>
+          </div>
+          <button class="btn btn-brand" style="width:100%; justify-content:center;" onclick="shareService('finanzas-2027')">📲 Vender Plantilla 2027 ($15.000 COP)</button>
+        `;
+        window.calcFin = () => {
+          const v = Number(document.getElementById('finIn').value || 0);
+          document.getElementById('finOut').innerHTML = `
+            <div style="background:#EFF6FF; padding:10px 12px; border-radius:10px; display:flex; justify-content:space-between;"><span>🏠 Necesidades (50%)</span><strong>${fmt(v*0.5)}</strong></div>
+            <div style="background:#FEF3C7; padding:10px 12px; border-radius:10px; display:flex; justify-content:space-between;"><span>🎉 Gustos libres (30%)</span><strong>${fmt(v*0.3)}</strong></div>
+            <div style="background:#DCFCE7; padding:10px 12px; border-radius:10px; display:flex; justify-content:space-between;"><span>💰 Ahorro / Inversión (20%)</span><strong>${fmt(v*0.2)}</strong></div>
+          `;
+        };
+        window.calcFin();
+      } else if (key === 'cv') {
+        $('modalBody').innerHTML = `
+          <div class="demo-phone" style="font-size:12.5px;">
+            <div style="border-bottom:2px solid #0F172A; padding-bottom:8px; margin-bottom:10px;">
+              <strong style="font-size:17px;">ANDRÉS FELIPE GÓMEZ</strong><br/>
+              <span style="color:#475569;">Analista Comercial &amp; Servicio al Cliente · Bogotá · Tel · LinkedIn</span>
+            </div>
+            <strong>PERFIL PROFESIONAL (OPTIMIZADO ATS)</strong>
+            <p style="margin:4px 0 10px; color:#334155;">+3 años liderando cierre comercial y retención de clientes B2C, logrando +28% de cumplimiento sobre meta trimestral.</p>
+            <strong>LOGROS CLAVE</strong>
+            <ul style="margin:4px 0 0; padding-left:16px; color:#334155;">
+              <li>Incremento del 32% en ventas recurrentes mediante seguimiento en CRM.</li>
+              <li>Reducción de tiempos de respuesta en WhatsApp Business de 40 min a 5 min.</li>
+            </ul>
+          </div>
+          <button class="btn btn-brand" style="width:100%; justify-content:center;" onclick="shareService('cv-ats')">📲 Ofrecer Hoja de Vida ($35.000 COP)</button>
+        `;
+      } else if (key === 'fotos') {
+        $('modalBody').innerHTML = `
+          <div class="demo-card-pro" style="text-align:left;">
+            <strong style="font-size:15px;">📸 Transformación Antes → Después</strong>
+            <div class="demo-grid-2" style="margin:12px 0;">
+              <div class="demo-box" style="background:rgba(248,113,113,0.14);"><strong>❌ Foto Casera</strong><br/>Mesa oscura, luz amarilla, fondo desordenado.</div>
+              <div class="demo-box" style="background:rgba(34,197,94,0.16);"><strong>✅ Foto Estudio IA</strong><br/>Fondo limpio de marca, luz cálida apetitosa, lista para pauta.</div>
+            </div>
+            <p style="font-size:12.5px; color:#CBD5E1; margin:0;">El cliente solo manda 5–10 fotos desde su celular por WhatsApp y recibe el pack mejorado en 24 horas.</p>
+          </div>
+          <button class="btn btn-brand" style="width:100%; justify-content:center; margin-top:12px;" onclick="shareService('fotos-ia')">📲 Ofrecer Pack 10 Fotos ($40.000 COP)</button>
+        `;
+      } else if (key === 'maps') {
+        $('modalBody').innerHTML = `
+          <div class="demo-phone">
+            <strong style="font-size:15px;">📍 Checklist de Optimización Local</strong>
+            <ul style="margin:8px 0 0; padding-left:18px; font-size:13px; color:#334155;">
+              <li>Ficha Google Maps con categorías exactas, fotos, horarios y botón WhatsApp.</li>
+              <li>Bio de Instagram enfocada en venta + enlace directo sin fricción.</li>
+              <li>5 diseños listos (promoción, horario, ubicación, producto estrella y testimonio).</li>
+            </ul>
+          </div>
+          <button class="btn btn-brand" style="width:100%; justify-content:center;" onclick="shareService('maps-ig')">📲 Ofrecer Optimización ($75.000 COP)</button>
+        `;
+      } else {
+        $('modalBody').innerHTML = `
+          <div class="demo-card-pro" style="text-align:left;">
+            <span class="tag green">LANDING EXPRESS</span>
+            <h3 style="margin:8px 0 6px;">Página de 1 pantalla que convierte visitas en chats</h3>
+            <p style="font-size:13px; color:#CBD5E1; margin:0 0 10px;">Titular claro + propuesta de valor + prueba social + botón flotante de WhatsApp. Alojamiento gratuito y carga en menos de 1 segundo.</p>
+          </div>
+          <button class="btn btn-brand" style="width:100%; justify-content:center; margin-top:12px;" onclick="shareService('landing-express')">📲 Ofrecer Landing Page ($90.000 COP)</button>
+        `;
       }
-      const item = {
-        nombre,
-        wa: $('pWa').value.trim(),
-        precio: Number($('pPrecio').value || 55000),
-        status,
-        msg: $('pPreview').value,
-        fecha: new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })
-      };
-      state.prospects.unshift(item);
-      save();
-      $('pNombre').value = '';
-      $('pWa').value = '';
-      syncPreview();
-      return item;
+
+      $('demoModal').classList.add('open');
+    };
+
+    $('modalClose').addEventListener('click', () => $('demoModal').classList.remove('open'));
+    $('demoModal').addEventListener('click', (e) => { if (e.target === $('demoModal')) $('demoModal').classList.remove('open'); });
+
+    // Tabs
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      $('view-' + tab).classList.add('active');
+      document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Seller Settings
+    $('cfgName').value = cfg.name;
+    $('cfgWa').value = cfg.wa;
+    $('btnSaveCfg').addEventListener('click', () => {
+      cfg.name = $('cfgName').value.trim() || 'Catálogo Digital Express';
+      cfg.wa = $('cfgWa').value.trim();
+      localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+      showToast('WhatsApp de vendedor guardado');
+    });
+
+    // Share & Install PWA
+    $('shareUrlBox').textContent = window.location.href;
+    $('btnCopyAppLink').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast('Link copiado al portapapeles');
+    });
+    $('btnShareAppWa').addEventListener('click', () => {
+      openWa(`📲 Mi App de Catálogo Digital Express (12 servicios + demos en vivo):\n${window.location.href}`);
+    });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (choice.outcome === 'accepted') {
+          $('installStrip').style.display = 'none';
+          showToast('¡App instalada en tu celular!');
+        }
+      } else {
+        switchTab('instalar');
+        showToast('Sigue los 2 pasos en pantalla para instalarla');
+      }
     }
 
-    $('cfgUrl').value = state.demoUrl;
-    $('cfgMeta').value = state.metaMensual;
+    $('btnInstallTop').addEventListener('click', triggerInstall);
+    $('btnInstallMain').addEventListener('click', triggerInstall);
 
-    $('cfgUrl').addEventListener('input', () => { state.demoUrl = $('cfgUrl').value.trim(); save(); syncPreview(); });
-    $('cfgMeta').addEventListener('input', () => { state.metaMensual = Number($('cfgMeta').value || 80000); save(); });
-    ['pNombre', 'pPrecio', 'pPlantilla'].forEach(id => $(id).addEventListener('input', syncPreview));
-    $('pPlantilla').addEventListener('change', syncPreview);
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+      $('installStrip').style.display = 'none';
+    }
 
-    $('btnEnviarWa').addEventListener('click', () => {
-      const item = addProspect('contactado');
-      if (!item) return;
-      const waClean = item.wa.replace(/\D/g, '');
-      const url = waClean
-        ? `https://wa.me/${waClean}?text=${encodeURIComponent(item.msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(item.msg)}`;
-      window.open(url, '_blank');
-      showToast('Prospecto guardado y WhatsApp abierto');
-    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
 
-    $('btnSoloGuardar').addEventListener('click', () => {
-      if (addProspect('pendiente')) showToast('Guardado en tu lista');
-    });
-
-    $('btnCopiarMsg').addEventListener('click', async () => {
-      await navigator.clipboard.writeText($('pPreview').value);
-      showToast('Mensaje copiado al portapapeles');
-    });
-
-    $('btnExportMd').addEventListener('click', async () => {
-      const sold = state.prospects.filter(p => p.status === 'vendido');
-      const total = sold.reduce((a, b) => a + Number(b.precio || 0), 0);
-      const md = [
-        `## Resumen Sprint (${new Date().toLocaleDateString('es-CO')})`,
-        `- Contactados: ${state.prospects.filter(p => p.status !== 'pendiente').length}`,
-        `- Ventas cerradas: ${sold.length}`,
-        `- Ingresos totales: ${fmtCOP(total)} COP`,
-        '',
-        '| Negocio | Precio (COP) | Estado |',
-        '| :--- | :---: | :--- |',
-        ...state.prospects.map(p => `| ${p.nombre} | ${fmtCOP(p.precio)} | ${p.status} |`)
-      ].join('\n');
-      await navigator.clipboard.writeText(md);
-      showToast('Tabla Markdown copiada para contabilidad.md');
-    });
-
-    syncPreview();
-    renderKPIs();
-    renderCRM();
+    $('searchInput').addEventListener('input', renderServices);
+    renderChips();
+    renderServices();
   </script>
 </body>
 </html>
