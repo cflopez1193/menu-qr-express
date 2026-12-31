@@ -605,8 +605,22 @@
             </select>
           </div>
         </div>
+        <label style="display:flex; align-items:flex-start; gap:8px; font-size:11.5px; color:var(--muted); margin:10px 0 12px; cursor:pointer; line-height:1.4;">
+          <input type="checkbox" id="leadConsent" style="margin-top:2px; accent-color:var(--brand);" />
+          <span>Autorizo de manera previa, expresa e informada el tratamiento de mis datos personales únicamente para atender esta solicitud (<strong>Ley 1581 de 2012</strong>). Ver <a href="./legales.html#datos" style="color:#FF8C73;">Política de Datos y Términos</a>.</span>
+        </label>
         <button class="btn btn-wa" id="btnSendLead" style="width:100%; justify-content:center; padding:12px; font-size:13.5px;">📲 Enviar solicitud y pedir llamada</button>
       </div>
+
+      <footer style="margin-top:18px; padding:14px 6px 6px; border-top:1px solid var(--border); text-align:center; font-size:11.5px; color:var(--muted); line-height:1.6;">
+        <div>Precios en Pesos Colombianos (COP) · Demos ilustrativas · Sin afiliación con marcas de terceros.</div>
+        <div style="margin-top:4px; display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+          <a href="./legales.html#datos" style="color:#CBD5E1; text-decoration:underline;">Habeas Data (Ley 1581/2012)</a>
+          <a href="./legales.html#consumidor" style="color:#CBD5E1; text-decoration:underline;">Términos y Retracto (Ley 1480/2011)</a>
+          <a href="./legales.html#tributario" style="color:#CBD5E1; text-decoration:underline;">Aviso Tributario DIAN</a>
+          <a href="./legales.html#demos" style="color:#CBD5E1; text-decoration:underline;">Aviso de Demos</a>
+        </div>
+      </footer>
     </section>
 
     <!-- TAB 2: DEMOS INTERACTIVAS -->
@@ -1330,7 +1344,11 @@
         showToast('Escribe tu nombre y teléfono para contactarte');
         return;
       }
-      const msg = `*NUEVO CLIENTE POTENCIAL (${urg})*\n• *Nombre/Negocio:* ${nombre}\n• *Llamar / WA:* ${tel}\n• *Servicio:* ${svc}\n• *Origen:* ${cfg.name}`;
+      if (!$('leadConsent').checked) {
+        showToast('Marca la autorización de datos (Ley 1581/2012)');
+        return;
+      }
+      const msg = `*NUEVO CLIENTE POTENCIAL (${urg})*\n• *Nombre/Negocio:* ${nombre}\n• *Llamar / WA:* ${tel}\n• *Servicio:* ${svc}\n• *Autorización Ley 1581/2012:* Sí\n• *Origen:* ${cfg.name}`;
       openWa(msg);
       showToast('Solicitud lista en WhatsApp');
     });
